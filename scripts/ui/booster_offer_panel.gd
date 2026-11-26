@@ -16,6 +16,7 @@ var _title: Label
 var _desc: Label
 var _buy: Button
 var _wallet: CoinPill
+var _ad: Button
 
 
 func _ready() -> void:
@@ -36,6 +37,9 @@ func _ready() -> void:
 	_buy = UiKit.button("", Palette.MINT, Palette.MINT_DARK, 34, Vector2(0, 100))
 	_buy.pressed.connect(_on_buy)
 	content.add_child(_buy)
+	_ad = UiKit.button("", Palette.ACCENT, Palette.ACCENT_DARK, 30, Vector2(0, 92))
+	_ad.pressed.connect(_on_ad)
+	content.add_child(_ad)
 	var cancel := UiKit.button("Not now", Palette.CARD, Color("#ead9d6"), 30, Vector2(0, 88))
 	cancel.pressed.connect(_finish)
 	content.add_child(cancel)
@@ -51,6 +55,10 @@ func show_offer(p_kind: String) -> void:
 	var affordable := Progress.coins() >= price
 	_buy.text = "Buy for %d coins" % price if affordable else "Need %d coins" % price
 	_buy.disabled = not affordable
+	var left := Progress.booster_ads_left_today()
+	_ad.visible = left > 0
+	_ad.disabled = false
+	_ad.text = "Free  ▶ Watch ad  (%d left today)" % left
 	open()
 
 
@@ -63,3 +71,18 @@ func _on_buy() -> void:
 func _finish() -> void:
 	close()
 	closed.emit()
+
+
+func _on_ad() -> void:
+	_ad.disabled = true
+	var k := kind
+	Ads.show_rewarded("booster",
+		func(_p: String) -> void:
+			if Progress.grant_booster_from_ad(k):
+				Toasts.show_toast(k, "+1 %s" % Progress.BOOSTER_NAMES[k]),
+		func(earned: bool) -> void:
+			if earned:
+				_finish()
+			else:
+				_ad.disabled = false
+				_ad.text = "No ad right now - try again")

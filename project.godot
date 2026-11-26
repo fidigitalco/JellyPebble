@@ -8,11 +8,16 @@
 
 config_version=5
 
+[admob]
+
+general/android/app_id="ca-app-pub-2161868508556527~9398196959"
+general/ios/app_id="ca-app-pub-2161868508556527~6297003854"
+
 [application]
 
 config/name="JellyPebble: Merge Puzzle"
+config/version="0.6.0"
 run/main_scene="res://scenes/main/main.tscn"
-config/version="0.5.0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(1, 0.965, 0.918, 1)
 config/icon="res://icon.svg"
@@ -24,6 +29,7 @@ Analytics="*res://scripts/autoload/analytics.gd"
 Progress="*res://scripts/autoload/progress.gd"
 Toasts="*res://scripts/autoload/toasts.gd"
 Audio="*res://scripts/autoload/audio.gd"
+Ads="*res://scripts/autoload/ads.gd"
 
 [display]
 
@@ -35,19 +41,17 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
-[input_devices]
+[editor_plugins]
 
-pointing/emulate_mouse_from_touch=true
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
 
 [physics]
 
-common/physics_ticks_per_second=60
 2d/default_gravity=1500.0
 
 [rendering]
 
-textures/vram_compression/import_etc2_astc=true
-
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(1, 0.965, 0.918, 1)

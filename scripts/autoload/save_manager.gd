@@ -30,7 +30,8 @@ func default_data() -> Dictionary:
 		"classic_save": {},       # in-progress classic round, {} when none
 		"coins": 100,             # small welcome gift
 		"boosters": {"hammer": 1, "shuffle": 1, "upgrade": 1},
-		"daily": {"last_claim": "", "index": 0, "total": 0},
+		"daily": {"last_claim": "", "index": 0, "total": 0, "ad_bonus_date": ""},
+		"ad_boosters": {"date": "", "count": 0},
 		"challenge": {"date": "", "id": "", "progress": 0, "done": false},
 		"achievements": {},       # id -> true once unlocked (reward already paid)
 		"cosmetics": {

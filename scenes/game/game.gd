@@ -78,6 +78,12 @@ var _settle_t := 0.0
 var _autosave_t := 0.0
 var _dirty := false
 var _round_best_level := 1
+var continue_used := false     ## one rewarded continue per round
+var over_reason := ""
+var _paid_score := 0           ## classic score already paid out (continued rounds)
+var _reported_merges := 0
+const CONTINUE_EXTRA_DROPS := 5
+const RESCUE_MAX_REMOVED := 8
 
 
 class _Guide extends Node2D:
@@ -192,6 +198,7 @@ func _build_scene() -> void:
 	game_over_panel = GameOverPanel.new()
 	game_over_panel.restart_pressed.connect(func() -> void: start_round())
 	game_over_panel.home_pressed.connect(_go_home)
+	game_over_panel.continue_pressed.connect(request_continue)
 	ui.add_child(game_over_panel)
 	pause_panel = PausePanel.new()
 	pause_panel.resume_pressed.connect(resume_game)
@@ -272,6 +279,10 @@ func start_round(seed_value: int = -1) -> void:
 	_dirty = false
 	last_coins_earned = 0
 	_round_best_level = 1
+	continue_used = false
+	over_reason = ""
+	_paid_score = 0
+	_reported_merges = 0
 	targeting = ""
 	hud.hide_targeting()
 	hud.set_boosters_enabled(true)
@@ -371,6 +382,7 @@ func _trigger_game_over(reason: String = "Out of room!") -> void:
 	if state == State.OVER or state == State.WON:
 		return
 	state = State.OVER
+	over_reason = reason
 	_aiming = false
 	_pending_drop = false
 	held_art.visible = false
@@ -387,18 +399,21 @@ func _trigger_game_over(reason: String = "Out of room!") -> void:
 		record = SaveManager.submit_classic_score(score)
 		SaveManager.clear_classic_save()
 		hud.show_classic(SaveManager.get_best_score())
-		last_coins_earned = Progress.record_classic_end(score)
-	SaveManager.add_stat("total_merges", merges)
+		last_coins_earned = Progress.record_classic_end(score, _paid_score)
+		_paid_score = score
+	SaveManager.add_stat("total_merges", merges - _reported_merges)
+	_reported_merges = merges
 	SaveManager.save_data()
 	Feedback.haptic(60)
 	Audio.play("gameover")
 	round_over.emit(score)
 	await get_tree().create_timer(0.8).timeout
 	if state == State.OVER and is_inside_tree():
+		var offer := "" if continue_used else ("drops" if reason == "Out of drops!" else "rescue")
 		if mode == "classic":
-			game_over_panel.show_result(reason, score, SaveManager.get_best_score(), record, "", last_coins_earned)
+			game_over_panel.show_result(reason, score, SaveManager.get_best_score(), record, "", last_coins_earned, offer)
 		else:
-			game_over_panel.show_result(reason, score, -1, false, objective.describe(), 0)
+			game_over_panel.show_result(reason, score, -1, false, objective.describe(), 0, offer)
 
 
 func _trigger_win() -> void:
@@ -965,3 +980,68 @@ func _tutorial_after_merge() -> void:
 	if not SaveManager.tutorial_seen("merge"):
 		SaveManager.mark_tutorial("merge")
 		tutorial.show_hint("Bigger pebbles score more. Quick merges in a row make a chain bonus!", _screen_y(INNER.position.y + 220.0), 3.5)
+
+
+# ------------------------------------------------------------------ rewarded continue
+
+## Player tapped "Continue" on the game over card: one rewarded ad per round.
+func request_continue() -> void:
+	if state != State.OVER or continue_used:
+		return
+	game_over_panel.set_continue_busy(true)
+	var had_ad := Ads.is_rewarded_available()
+	Ads.show_rewarded("continue",
+		func(_placement: String) -> void: apply_continue(),
+		func(earned: bool) -> void:
+			if not earned and state == State.OVER:
+				game_over_panel.show_ad_unavailable(had_ad))
+
+
+## Revives the existing board. Only ever called from an EARNED reward.
+func apply_continue() -> bool:
+	if state != State.OVER or continue_used:
+		return false
+	continue_used = true
+	game_over_panel.close()
+	for p in pebbles:
+		p.freeze = false
+		p.born_time = game_time        # fresh danger grace for everyone
+	if over_reason == "Out of drops!" and objective:
+		objective.max_drops += CONTINUE_EXTRA_DROPS
+		hud.update_objective(objective)
+		_settle_t = 0.0
+		Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 160.0),
+			"+%d drops!" % CONTINUE_EXTRA_DROPS, Palette.MINT_DARK, 52)
+	else:
+		_rescue_board()
+	danger_time = 0.0
+	danger_line.intensity = 0.0
+	state = State.PLAYING
+	hud.set_boosters_enabled(true)
+	_cooldown = 0.6
+	held_art.visible = false
+	_wake_all()
+	_dirty = true
+	Audio.play("booster")
+	Feedback.haptic(30)
+	return true
+
+
+## Removes the pebbles that caused the overflow plus the highest few, so the
+## player gets real breathing room. Returns how many were removed.
+func _rescue_board() -> int:
+	var sorted := pebbles.duplicate()
+	sorted.sort_custom(func(a: Pebble, b: Pebble) -> bool:
+		return a.position.y - a.radius < b.position.y - b.radius)
+	var removed := 0
+	for p: Pebble in sorted:
+		var top := p.position.y - p.radius
+		var must := top < DANGER_Y + 60.0
+		var room := removed < 3 or top < DANGER_Y + 160.0
+		if removed >= RESCUE_MAX_REMOVED or not (must or room):
+			break
+		Effects.spawn_burst(fx_layer, p.position, PebbleDefs.color(p.level), p.radius, p.uid)
+		_remove_pebble(p)
+		removed += 1
+	Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 160.0), "Rescued!", Palette.MINT_DARK, 56)
+	return removed

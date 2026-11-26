@@ -83,6 +83,43 @@ func buy_booster(kind: String) -> bool:
 	return true
 
 
+# ------------------------------------------------------------------ ad rewards
+
+func booster_ads_left_today() -> int:
+	var b: Dictionary = SaveManager.data["ad_boosters"]
+	if b["date"] != today():
+		return AdConfig.BOOSTER_ADS_PER_DAY
+	return maxi(AdConfig.BOOSTER_ADS_PER_DAY - int(b["count"]), 0)
+
+
+## Call from the rewarded-ad reward callback only.
+func grant_booster_from_ad(kind: String) -> bool:
+	if booster_ads_left_today() <= 0:
+		return false
+	var b: Dictionary = SaveManager.data["ad_boosters"]
+	if b["date"] != today():
+		b["date"] = today()
+		b["count"] = 0
+	b["count"] = int(b["count"]) + 1
+	add_booster(kind)
+	return true
+
+
+## The ad bonus unlocks once today's daily reward is claimed, once per day.
+func daily_ad_bonus_available() -> bool:
+	var d: Dictionary = SaveManager.data["daily"]
+	return d["last_claim"] == today() and d.get("ad_bonus_date", "") != today()
+
+
+## Call from the rewarded-ad reward callback only.
+func claim_daily_ad_bonus() -> bool:
+	if not daily_ad_bonus_available():
+		return false
+	SaveManager.data["daily"]["ad_bonus_date"] = today()
+	add_coins(AdConfig.DAILY_AD_BONUS_COINS, "ad_daily_bonus")
+	return true
+
+
 # ------------------------------------------------------------------ cosmetics
 
 func owns(item_id: String) -> bool:
@@ -205,10 +242,11 @@ func record_merge(new_level: int, chain_depth: int) -> void:
 	check_achievements()
 
 
-## Classic round finished. Returns coins earned.
-func record_classic_end(score: int) -> int:
+## Classic round finished. Returns coins earned. already_paid_score is the score
+## that was paid out at an earlier game over of the same (continued) round.
+func record_classic_end(score: int, already_paid_score: int = 0) -> int:
 	_challenge_event("classic_score", score, false)
-	var earned := score / CLASSIC_POINTS_PER_COIN
+	var earned := score / CLASSIC_POINTS_PER_COIN - already_paid_score / CLASSIC_POINTS_PER_COIN
 	add_coins(earned, "classic")
 	check_achievements()
 	return earned

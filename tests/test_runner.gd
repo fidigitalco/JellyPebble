@@ -75,6 +75,12 @@ func _run_all() -> void:
 		"test_audio_assets_and_mute",
 		"test_tutorial_flow",
 		"test_level_intro",
+		"test_ads_reward_contract",
+		"test_continue_rescues_board",
+		"test_continue_not_granted_on_skip",
+		"test_continue_out_of_drops",
+		"test_continue_no_double_coins",
+		"test_ad_placement_limits",
 	]:
 		_current = t
 		print("- ", t)
@@ -783,3 +789,150 @@ func test_level_intro() -> void:
 	await frames(3)
 	check(g.tutorial._hand.visible, "tutorial starts after intro on first play")
 	await _free_game(g)
+
+
+# ------------------------------------------------------------- phase 4 (ads)
+
+func _ad_call(result: String, placement: String = "test") -> Array:
+	# returns [reward_calls, closed_values]
+	Ads.dev_auto_result = result
+	Ads._last_closed_ms = -100000
+	var rewards := [0]
+	var closed := []
+	Ads.show_rewarded(placement, func(_p: String) -> void: rewards[0] += 1, func(e: bool) -> void: closed.append(e))
+	await frames(3)
+	return [rewards[0], closed]
+
+
+func test_ads_reward_contract() -> void:
+	check(Ads.provider == "dev", "desktop uses dev provider (got %s)" % Ads.provider)
+	check(not AdConfig.is_store_build() and AdConfig.rewarded_unit_id() == "", "dev build never resolves production ids on desktop")
+	check(AdConfig.TEST_REWARDED["iOS"].begins_with("ca-app-pub-3940256099942544/"), "iOS test unit is Google's")
+	check(not AdConfig.INTERSTITIALS_ENABLED, "interstitials off (rewarded only)")
+	var r := await _ad_call("complete")
+	check(r[0] == 1 and r[1] == [true], "completed ad: one reward, closed(true)")
+	r = await _ad_call("skip")
+	check(r[0] == 0 and r[1] == [false], "skipped ad: no reward, closed(false)")
+	r = await _ad_call("fail")
+	check(r[0] == 0 and r[1] == [false], "failed ad: no reward, closed(false)")
+	# double tap: second request right after a close is refused without reward
+	Ads.dev_auto_result = "complete"
+	Ads._last_closed_ms = -100000
+	var rewards := [0]
+	var closed := []
+	Ads.show_rewarded("a", func(_p: String) -> void: rewards[0] += 1, func(e: bool) -> void: closed.append(e))
+	await frames(2)
+	Ads.show_rewarded("b", func(_p: String) -> void: rewards[0] += 1, func(e: bool) -> void: closed.append(e))
+	await frames(2)
+	check(rewards[0] == 1 and closed == [true, false], "no back-to-back ads (%s)" % [closed])
+
+
+func _overflow_game() -> Game:
+	var g := await _board_game()
+	for i in 4:
+		var p := g.spawn_pebble(5, Vector2(110 + i * 130, Game.DANGER_Y - 60))
+		p.freeze = true
+	g.spawn_pebble(3, Vector2(300, Game.INNER.end.y - 40))
+	await frames(int((Game.DANGER_GRACE + Game.DANGER_LIMIT) * 60) + 60)
+	return g
+
+
+func test_continue_rescues_board() -> void:
+	var g := await _overflow_game()
+	check(g.state == Game.State.OVER and g.game_over_panel.continue_button.visible, "game over offers continue")
+	var before := g.pebbles.size()
+	Ads.dev_auto_result = "complete"
+	Ads._last_closed_ms = -100000
+	g.request_continue()
+	await frames(5)
+	check(g.state == Game.State.PLAYING and g.continue_used, "round continues after earned reward")
+	check(g.pebbles.size() < before and g.pebbles.size() >= 1, "obstructive pebbles removed, rest kept (%d -> %d)" % [before, g.pebbles.size()])
+	var blocked := false
+	for p in g.pebbles:
+		blocked = blocked or p.position.y - p.radius < Game.DANGER_Y
+		check(not p.freeze, "pebbles unfrozen")
+	check(not blocked, "nothing left above the danger line")
+	check(not g.apply_continue(), "second continue refused")
+	# lose again: no continue offered this round
+	for i in 3:
+		var q := g.spawn_pebble(4, Vector2(150 + i * 150, Game.DANGER_Y - 70))
+		q.freeze = true
+	await frames(int((Game.DANGER_GRACE + Game.DANGER_LIMIT) * 60) + 60)
+	check(g.state == Game.State.OVER and not g.game_over_panel.continue_button.visible, "only one continue per round")
+	g.start_round()
+	check(not g.continue_used, "new round resets continue")
+	await _free_game(g)
+
+
+func test_continue_not_granted_on_skip() -> void:
+	var g := await _overflow_game()
+	var before := g.pebbles.size()
+	for res in ["skip", "fail"]:
+		Ads.dev_auto_result = res
+		Ads._last_closed_ms = -100000
+		g.request_continue()
+		await frames(5)
+		check(g.state == Game.State.OVER and not g.continue_used and g.pebbles.size() == before, "%s: no revive" % res)
+		check(g.game_over_panel.continue_note.visible and not g.game_over_panel.continue_button.disabled, "%s: friendly note, retry allowed" % res)
+		check(g.game_over_panel.restart_button.visible, "%s: restart still available" % res)
+	await _free_game(g)
+
+
+func test_continue_out_of_drops() -> void:
+	SaveManager.reset_all()
+	var g := await _level_game({"id": 1, "goal": {"type": "score", "target": 99999}, "max_drops": 1, "spawn_max": 1, "seed": 1})
+	g.level_intro._dismiss()
+	g.drop_at(200)
+	await frames(int(Game.SETTLE_TIME * 60) + 90)
+	check(g.state == Game.State.OVER and g.over_reason == "Out of drops!", "out of drops")
+	check(g.game_over_panel.continue_button.text.begins_with("+5 drops"), "offers +5 drops")
+	Ads.dev_auto_result = "complete"
+	Ads._last_closed_ms = -100000
+	g.request_continue()
+	await frames(5)
+	check(g.state == Game.State.PLAYING and g.objective.drops_left() == 5, "5 more drops granted")
+	await frames(40)
+	check(g.drop_at(300), "can drop again")
+	await _free_game(g)
+
+
+func test_continue_no_double_coins() -> void:
+	var g := await _overflow_game()
+	g.score = 0
+	await _free_game(g)
+	SaveManager.reset_all()
+	var g2 := await _board_game()
+	g2.score = 400
+	var p := g2.spawn_pebble(5, Vector2(360, Game.DANGER_Y - 60))
+	p.freeze = true
+	await frames(int((Game.DANGER_GRACE + Game.DANGER_LIMIT) * 60) + 60)
+	var after_first := Progress.coins()
+	check(g2.last_coins_earned == 10, "first end pays 400/40 = 10")
+	Ads.dev_auto_result = "complete"
+	Ads._last_closed_ms = -100000
+	g2.request_continue()
+	await frames(5)
+	g2.score = 480
+	var q := g2.spawn_pebble(5, Vector2(360, Game.DANGER_Y - 60))
+	q.freeze = true
+	await frames(int((Game.DANGER_GRACE + Game.DANGER_LIMIT) * 60) + 60)
+	check(g2.last_coins_earned == 2, "second end pays only the difference (got %d)" % g2.last_coins_earned)
+	check(Progress.coins() >= after_first + 2, "coins added once")
+	await _free_game(g2)
+
+
+func test_ad_placement_limits() -> void:
+	SaveManager.reset_all()
+	Progress.date_override = "2026-05-01"
+	check(Progress.booster_ads_left_today() == 3, "3 booster ads per day")
+	for i in 3:
+		check(Progress.grant_booster_from_ad("hammer"), "booster ad %d granted" % (i + 1))
+	check(not Progress.grant_booster_from_ad("hammer") and Progress.booster_count("hammer") == 4, "4th refused")
+	Progress.date_override = "2026-05-02"
+	check(Progress.booster_ads_left_today() == 3, "limit resets next day")
+	check(not Progress.daily_ad_bonus_available(), "ad bonus locked before claiming daily")
+	Progress.claim_daily()
+	var c := Progress.coins()
+	check(Progress.claim_daily_ad_bonus() and Progress.coins() == c + AdConfig.DAILY_AD_BONUS_COINS, "ad bonus after claim")
+	check(not Progress.claim_daily_ad_bonus(), "ad bonus once per day")
+	Progress.date_override = "2026-03-10"

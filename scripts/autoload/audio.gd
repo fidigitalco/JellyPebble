@@ -54,9 +54,18 @@ func _ensure_bus(bus_name: String) -> void:
 		AudioServer.set_bus_send(idx, "Master")
 
 
+var _ad_muted := false
+
+
 func _apply_settings() -> void:
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), not bool(SaveManager.get_setting("music", true)))
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), not bool(SaveManager.get_setting("sfx", true)))
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), _ad_muted or not bool(SaveManager.get_setting("music", true)))
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), _ad_muted or not bool(SaveManager.get_setting("sfx", true)))
+
+
+## Silences game audio while a full-screen ad plays.
+func set_ad_muted(muted: bool) -> void:
+	_ad_muted = muted
+	_apply_settings()
 
 
 ## Plays a sound. pitch_jitter adds small random variation so repeats feel

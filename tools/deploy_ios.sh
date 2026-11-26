@@ -10,7 +10,7 @@ BUNDLE_ID="com.fidigital.jellypebble"
 DEVICE="${1:-$(xcrun devicectl list devices 2>/dev/null | awk '/available \(paired\)/{for(i=1;i<=NF;i++) if($i ~ /^[0-9A-F-]{36}$/){print $i; exit}}')}"
 [ -n "$DEVICE" ] || { echo "No paired iPhone found"; exit 1; }
 
-rm -rf export/ios && mkdir -p export/ios
+rm -rf export/ios && mkdir -p export/ios && touch export/.gdignore
 godot --headless --import >/dev/null 2>&1 || true
 godot --headless --export-release "iOS" export/ios/JellyPebble.ipa
 

@@ -1,7 +1,8 @@
 class_name SettingsPanel
 extends OverlayPanel
 ## Settings: music, sound effects, vibration, progress reset.
-## Privacy / ad consent options arrive with ads (Phase 4).
+## "Privacy & ad choices" appears when Google's UMP says the user must be able
+## to change consent (e.g. EEA/UK).
 
 
 func _ready() -> void:
@@ -10,6 +11,10 @@ func _ready() -> void:
 	_row("Music", "music")
 	_row("Sound effects", "sfx")
 	_row("Vibration", "vibration")
+	if Ads.privacy_options_required():
+		var privacy := UiKit.button("Privacy & ad choices", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
+		privacy.pressed.connect(func() -> void: Ads.show_privacy_options())
+		content.add_child(privacy)
 	spacer(6)
 	var reset := UiKit.button("Reset progress", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
 	reset.add_theme_color_override("font_color", Palette.DANGER)

@@ -11,6 +11,9 @@ var score_label: Label
 var next_button: Button
 var coins_row: CoinPill
 var booster_label: Label
+var double_button: Button
+var _coins := 0
+var _doubled := false
 var _confetti: _Confetti
 
 
@@ -73,7 +76,10 @@ func _ready() -> void:
 	content.add_child(coins_row)
 	booster_label = UiKit.label("", 26, Palette.PRIMARY_DARK)
 	content.add_child(booster_label)
-	spacer(10)
+	double_button = UiKit.button("Double coins  ▶ Watch ad", Palette.GOLD, Palette.GOLD.darkened(0.25), 30, Vector2(0, 92))
+	double_button.pressed.connect(_on_double)
+	content.add_child(double_button)
+	spacer(4)
 	next_button = UiKit.button("Next level", Palette.MINT, Palette.MINT_DARK, 40, Vector2(0, 104))
 	next_button.pressed.connect(func() -> void: next_pressed.emit())
 	content.add_child(next_button)
@@ -86,6 +92,11 @@ func show_result(level_id: int, goal_text: String, score: int, has_next: bool, c
 	title_label.text = "Level %d" % level_id
 	booster_label.text = "+1 %s booster!" % Progress.BOOSTER_NAMES.get(booster, "") if booster != "" else ""
 	booster_label.visible = booster != ""
+	_coins = coins
+	_doubled = false
+	double_button.visible = coins > 0
+	double_button.disabled = false
+	double_button.text = "Double coins  ▶ Watch ad"
 	coins_row.set_text("+0")
 	var tw := create_tween()
 	tw.tween_interval(0.35)
@@ -95,3 +106,21 @@ func show_result(level_id: int, goal_text: String, score: int, has_next: bool, c
 	next_button.visible = has_next
 	open()
 	_confetti.burst()
+
+
+func _on_double() -> void:
+	if _doubled:
+		return
+	double_button.disabled = true
+	Ads.show_rewarded("double_coins",
+		func(_p: String) -> void:
+			if _doubled:
+				return
+			_doubled = true
+			Progress.add_coins(_coins, "ad_double")
+			coins_row.set_text("+%d" % (_coins * 2))
+			double_button.visible = false,
+		func(earned: bool) -> void:
+			if not earned:
+				double_button.disabled = false
+				double_button.text = "No ad right now - try again")

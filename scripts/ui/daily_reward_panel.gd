@@ -6,6 +6,7 @@ signal claimed
 
 var _grid: GridContainer
 var _claim: Button
+var _bonus: Button
 var _challenge_text: Label
 var _challenge_state: Label
 
@@ -21,6 +22,9 @@ func _ready() -> void:
 	_claim = UiKit.button("Claim", Palette.PRIMARY, Palette.PRIMARY_DARK, 38, Vector2(0, 100))
 	_claim.pressed.connect(_on_claim)
 	content.add_child(_claim)
+	_bonus = UiKit.button("+%d bonus  ▶ Watch ad" % AdConfig.DAILY_AD_BONUS_COINS, Palette.GOLD, Palette.GOLD.darkened(0.25), 30, Vector2(0, 88))
+	_bonus.pressed.connect(_on_bonus)
+	content.add_child(_bonus)
 
 	var ch := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
@@ -61,6 +65,8 @@ func _refresh() -> void:
 		_grid.add_child(_tile(i, claimed, today))
 	_claim.disabled = not available
 	_claim.text = "Claim day %d" % (pos + 1) if available else "Come back tomorrow"
+	_bonus.visible = Progress.daily_ad_bonus_available()
+	_bonus.disabled = false
 
 	var c := Progress.challenge()
 	var def := Progress.challenge_def()
@@ -120,3 +126,17 @@ func _on_claim() -> void:
 	Toasts.show_toast("gift", "Reward claimed", sub)
 	_refresh()
 	claimed.emit()
+
+
+func _on_bonus() -> void:
+	_bonus.disabled = true
+	Ads.show_rewarded("daily_bonus",
+		func(_p: String) -> void:
+			if Progress.claim_daily_ad_bonus():
+				Toasts.show_toast("gift", "Bonus claimed", "+%d coins" % AdConfig.DAILY_AD_BONUS_COINS),
+		func(earned: bool) -> void:
+			if earned:
+				_refresh()
+			else:
+				_bonus.disabled = false
+				_bonus.text = "No ad right now - try again")
