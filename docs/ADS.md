@@ -34,7 +34,7 @@ The reward is granted only from the SDK's *user earned reward* callback. Skipped
 | | iOS | Android |
 |---|---|---|
 | App ID | `ca-app-pub-2161868508556527~6297003854` | `ca-app-pub-2161868508556527~9398196959` |
-| Rewarded unit (production) | **missing**: add it to `PROD_REWARDED["iOS"]` | `ca-app-pub-2161868508556527/6717348248` |
+| Rewarded unit (production) | `ca-app-pub-2161868508556527/3215931986` | `ca-app-pub-2161868508556527/6717348248` |
 
 ## To do in the AdMob console (owner)
 

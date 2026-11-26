@@ -22,7 +22,7 @@ const TEST_REWARDED := {
 ## Production rewarded ad unit ids (with "/").
 const PROD_REWARDED := {
 	"Android": "ca-app-pub-2161868508556527/6717348248",
-	"iOS": "",  # TODO(store): paste the iOS rewarded ad unit id from AdMob here
+	"iOS": "ca-app-pub-2161868508556527/3215931986",
 }
 
 ## Free boosters a player may get from ads per day ("occasionally").

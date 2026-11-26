@@ -302,6 +302,7 @@ func start_round(seed_value: int = -1) -> void:
 			var p := spawn_pebble(int(d["level"]), Vector2(float(d["x"]), float(d["y"])))
 			objective.on_board_level(p.level)
 		hud.show_level(level_id(), objective)
+		Analytics.track("level_start", {"level": level_id()})
 		tutorial.hide_all()
 		level_intro.show_level(level_id(), objective)
 	else:
@@ -395,6 +396,10 @@ func _trigger_game_over(reason: String = "Out of room!") -> void:
 	cancel_targeting()
 	hud.set_boosters_enabled(false)
 	var record := false
+	if mode == "level":
+		Analytics.track("level_fail", {"level": level_id(), "reason": reason, "score": score})
+	else:
+		Analytics.track("classic_end", {"score": score, "merges": merges})
 	if mode == "classic":
 		record = SaveManager.submit_classic_score(score)
 		SaveManager.clear_classic_save()
