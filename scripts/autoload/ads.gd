@@ -23,6 +23,7 @@ var provider := "none"
 var consent_ready := false
 var _rewarded: Object = null          # RewardedAd (plugin) when loaded
 var _current_ad: Object = null        # RewardedAd currently on screen
+var _selftest_done := false
 var _loading := false
 var _retry_index := 0
 var _showing := false
@@ -51,9 +52,17 @@ func _ready() -> void:
 		consent_ready = true
 
 
+## Dev builds only: console + user://ads_debug.log (pull it from a device with
+## `xcrun devicectl device copy from --domain-type appDataContainer ...`).
 func _log(msg: String) -> void:
-	if not AdConfig.is_store_build():
-		print("[Ads] ", msg)
+	if AdConfig.is_store_build():
+		return
+	print("[Ads] ", msg)
+	var f := FileAccess.open("user://ads_debug.log", FileAccess.READ_WRITE if FileAccess.file_exists("user://ads_debug.log") else FileAccess.WRITE)
+	if f:
+		f.seek_end()
+		f.store_line("%s %s" % [Time.get_time_string_from_system(), msg])
+		f.close()
 
 
 # ------------------------------------------------------------------ public API
@@ -225,6 +234,13 @@ func _on_rewarded_loaded(ad: RewardedAd) -> void:
 	_rewarded = ad
 	_log("rewarded loaded (%s)" % AdConfig.rewarded_unit_id())
 	rewarded_availability_changed.emit(true)
+	# Dev-only device self test: launch with env JP_AD_SELFTEST=1 to show the
+	# first loaded ad automatically and log the reward / close callbacks.
+	if not AdConfig.is_store_build() and OS.get_environment("JP_AD_SELFTEST") == "1" and not _selftest_done:
+		_selftest_done = true
+		show_rewarded("selftest",
+			func(p: String) -> void: _log("SELFTEST reward earned (%s)" % p),
+			func(earned: bool) -> void: _log("SELFTEST closed, earned=%s" % earned))
 
 
 func _on_rewarded_failed(err: LoadAdError) -> void:
@@ -247,16 +263,19 @@ func _show_admob() -> void:
 	_current_ad.show(listener)
 
 
-func _on_user_earned_reward(_item: RewardedItem) -> void:
+func _on_user_earned_reward(item: RewardedItem) -> void:
+	_log("SDK user earned reward: %s x%s" % [item.type if item else "?", item.amount if item else "?"])
 	_reward_earned.call_deferred()
 
 
 func _on_ad_dismissed() -> void:
+	_log("ad dismissed")
 	_release_current_ad()
 	_finish.call_deferred()
 
 
-func _on_ad_failed_to_show(_err: AdError) -> void:
+func _on_ad_failed_to_show(err: AdError) -> void:
+	_log("ad failed to show: %s" % (err.message if err else "?"))
 	_release_current_ad()
 	_finish.call_deferred("show_failed")
 
