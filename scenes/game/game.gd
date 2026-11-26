@@ -679,7 +679,7 @@ func _execute_merge(a: Pebble, b: Pebble) -> void:
 	Effects.spawn_popup(fx_layer, pos + Vector2(0, -nr * 0.4), "+%d" % gained, col.darkened(0.25), 30 + new_level * 2)
 	if depth >= 2:
 		Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 140.0),
-			"Chain ×%d" % depth, Palette.PRIMARY_DARK, 44 + mini(depth, 6) * 4)
+			L.f("Chain ×%d", depth), Palette.PRIMARY_DARK, 44 + mini(depth, 6) * 4)
 	Audio.play_merge(new_level)
 	if depth >= 2:
 		Audio.play("chain", 0.0, 0.0, 1.0 + 0.06 * mini(depth - 2, 6))
@@ -798,7 +798,7 @@ func on_booster_pressed(kind: String) -> void:
 	if kind == "shuffle":
 		if use_booster("shuffle", null):
 			return
-		Toasts.show_toast("shuffle", "Nothing to shuffle yet")
+		Toasts.show_toast("shuffle", L.t("Nothing to shuffle yet"))
 		return
 	targeting = kind
 	_aiming = false
@@ -821,7 +821,7 @@ func _try_target(pos: Vector2) -> void:
 	if use_booster(kind, p):
 		cancel_targeting()
 	elif kind == "upgrade":
-		Toasts.show_toast("upgrade", "Already at max level")
+		Toasts.show_toast("upgrade", L.t("Already at max level"))
 
 
 ## Applies a booster and consumes it only if the effect happened.
@@ -1011,7 +1011,7 @@ func apply_continue() -> bool:
 		hud.update_objective(objective)
 		_settle_t = 0.0
 		Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 160.0),
-			"+%d drops!" % CONTINUE_EXTRA_DROPS, Palette.MINT_DARK, 52)
+			L.f("+%d drops!", CONTINUE_EXTRA_DROPS), Palette.MINT_DARK, 52)
 	else:
 		_rescue_board()
 	danger_time = 0.0
@@ -1043,5 +1043,5 @@ func _rescue_board() -> int:
 		Effects.spawn_burst(fx_layer, p.position, PebbleDefs.color(p.level), p.radius, p.uid)
 		_remove_pebble(p)
 		removed += 1
-	Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 160.0), "Rescued!", Palette.MINT_DARK, 56)
+	Effects.spawn_popup(fx_layer, Vector2(INNER.get_center().x, INNER.position.y + 160.0), L.t("Rescued!"), Palette.MINT_DARK, 56)
 	return removed

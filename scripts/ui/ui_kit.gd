@@ -5,16 +5,19 @@ extends RefCounted
 static var _font: Font
 
 
+## Bundled Nunito (SIL OFL, assets/fonts/Nunito-OFL.txt) at weight 800 covers
+## Latin incl. Azerbaijani/Turkish letters and Cyrillic, so every language looks
+## the same on every device. Symbols it lacks (▶ ★ ✓) fall back to the system font.
 static func font() -> Font:
 	if _font == null:
-		var f := SystemFont.new()
-		f.font_names = PackedStringArray([
-			"Nunito", "SF Pro Rounded", "Avenir Next Rounded", "Arial Rounded MT Bold",
-			"Avenir Next", "Google Sans", "Roboto", "Helvetica Neue", "sans-serif",
-		])
-		f.font_weight = 800
-		f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-		_font = f
+		var symbols := SystemFont.new()
+		symbols.font_names = PackedStringArray(["SF Pro", "Apple Symbols", "Noto Sans Symbols 2", "Roboto", "sans-serif"])
+		var base: FontFile = load("res://assets/fonts/Nunito.ttf")
+		var fv := FontVariation.new()
+		fv.base_font = base
+		fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 800}
+		fv.fallbacks = [symbols]
+		_font = fv
 	return _font
 
 

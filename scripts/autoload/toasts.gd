@@ -10,9 +10,9 @@ func _ready() -> void:
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Progress.achievement_unlocked.connect(func(d: Dictionary) -> void:
-		show_toast("trophy", d["title"], "+%d coins" % int(d["coins"])))
+		show_toast("trophy", L.t(d["title"]), L.f("+%d coins", int(d["coins"]))))
 	Progress.challenge_completed.connect(func(d: Dictionary) -> void:
-		show_toast("gift", "Daily challenge done!", "+%d coins" % Daily.CHALLENGE_COINS))
+		show_toast("gift", L.t("Daily challenge done!"), L.f("+%d coins", Daily.CHALLENGE_COINS)))
 
 
 func show_toast(icon: String, title: String, subtitle: String = "") -> void:

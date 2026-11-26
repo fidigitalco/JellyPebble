@@ -204,13 +204,13 @@ func _cosmetic_card(id: String) -> Control:
 		b.disabled = true
 	else:
 		var affordable := Progress.coins() >= price
-		b = UiKit.button("%d coins" % price, Palette.GOLD if affordable else Color("#efe6e4"),
+		b = UiKit.button(L.f("%d coins", price), Palette.GOLD if affordable else Color("#efe6e4"),
 			Palette.GOLD.darkened(0.25) if affordable else Color("#ddd0ce"), 26, Vector2(0, 76), 24)
 		b.disabled = not affordable
 		b.pressed.connect(func() -> void:
 			if Progress.buy_cosmetic(id):
 				Progress.select_cosmetic(id)
-				Toasts.show_toast("bag", "%s unlocked!" % it["name"])
+				Toasts.show_toast("bag", L.f("%s unlocked!", L.t(it["name"])))
 				_rebuild())
 	v.add_child(b)
 	return shell[0]
@@ -225,15 +225,15 @@ func _booster_card(kind: String) -> Control:
 	icon.custom_minimum_size = Vector2(0, 130)
 	v.add_child(icon)
 	v.add_child(UiKit.label(Progress.BOOSTER_NAMES[kind], 30, Palette.INK))
-	v.add_child(UiKit.label("You have %d" % Progress.booster_count(kind), 22, Palette.INK_SOFT))
+	v.add_child(UiKit.label(L.f("You have %d", Progress.booster_count(kind)), 22, Palette.INK_SOFT))
 	var price: int = Progress.BOOSTER_PRICES[kind]
 	var affordable := Progress.coins() >= price
-	var b := UiKit.button("%d coins" % price, Palette.GOLD if affordable else Color("#efe6e4"),
+	var b := UiKit.button(L.f("%d coins", price), Palette.GOLD if affordable else Color("#efe6e4"),
 		Palette.GOLD.darkened(0.25) if affordable else Color("#ddd0ce"), 26, Vector2(0, 76), 24)
 	b.disabled = not affordable
 	b.pressed.connect(func() -> void:
 		if Progress.buy_booster(kind):
-			Toasts.show_toast(kind, "+1 %s" % Progress.BOOSTER_NAMES[kind])
+			Toasts.show_toast(kind, L.f("+1 %s", L.t(Progress.BOOSTER_NAMES[kind])))
 			_rebuild())
 	v.add_child(b)
 	return shell[0]

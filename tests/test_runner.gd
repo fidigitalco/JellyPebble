@@ -81,6 +81,8 @@ func _run_all() -> void:
 		"test_continue_out_of_drops",
 		"test_continue_no_double_coins",
 		"test_ad_placement_limits",
+		"test_i18n_basics",
+		"test_i18n_coverage",
 	]:
 		_current = t
 		print("- ", t)
@@ -936,3 +938,62 @@ func test_ad_placement_limits() -> void:
 	check(Progress.claim_daily_ad_bonus() and Progress.coins() == c + AdConfig.DAILY_AD_BONUS_COINS, "ad bonus after claim")
 	check(not Progress.claim_daily_ad_bonus(), "ad bonus once per day")
 	Progress.date_override = "2026-03-10"
+
+
+# ------------------------------------------------------------- i18n
+
+func test_i18n_basics() -> void:
+	SaveManager.reset_all()
+	L.set_language("az")
+	check(L.t("Play") == "Oyna", "az Play")
+	check(L.f("Level %d", 7) == "Səviyyə 7", "az formatted")
+	var o := LevelObjective.new({"goal": {"type": "reach_level", "target": 6}, "max_drops": 30})
+	check(o.describe() == "Səma topu yarat (30 atışda)", "az goal sentence (%s)" % o.describe())
+	L.set_language("ru")
+	check(L.t("Settings") == "Настройки", "ru")
+	check(PebbleDefs.display_name(10) == "Лунный камешек", "ru pebble name")
+	L.set_language("tr")
+	check(L.f("+%d coins", 50) == "+50 altın", "tr coins")
+	L.set_language("en")
+	check(L.t("Play") == "Play" and L.f("Level %d", 3) == "Level 3", "en passthrough")
+	SaveManager.load_data()
+	check(L.current() == "en", "language persisted")
+	L.set_language("xx")
+	check(L.current() == "en", "unknown language ignored")
+
+
+func _all_ui_keys() -> Array:
+	var keys := []
+	for d in Achievements.LIST:
+		keys.append(d["title"])
+		keys.append(d["desc"])
+	for id in Cosmetics.ITEMS:
+		keys.append(Cosmetics.ITEMS[id]["name"])
+	for n in PebbleDefs.NAMES:
+		keys.append(n)
+	for c in Daily.CHALLENGES:
+		keys.append(c["text"])
+	for k in Progress.BOOSTER_NAMES.values():
+		keys.append(k)
+	for k in BoosterOfferPanel.DESCRIPTIONS.values():
+		keys.append(k)
+	return keys
+
+
+func test_i18n_coverage() -> void:
+	var missing := []
+	for lang in ["az", "ru", "tr"]:
+		var tr_obj := TranslationServer.get_translation_object(lang)
+		check(tr_obj != null, "%s translation loaded" % lang)
+		if tr_obj == null:
+			continue
+		for k in _all_ui_keys():
+			if String(tr_obj.get_message(k)) == "":
+				missing.append("%s:%s" % [lang, k])
+	check(missing.is_empty(), "all data strings translated (missing %s)" % [missing])
+	var en := TranslationServer.get_translation_object("en")
+	var counts := []
+	for lang in ["en", "az", "ru", "tr"]:
+		counts.append(TranslationServer.get_translation_object(lang).get_message_count())
+	check(counts[0] == counts[1] and counts[1] == counts[2] and counts[2] == counts[3], "same key count in all languages %s" % [counts])
+	L.set_language("en")

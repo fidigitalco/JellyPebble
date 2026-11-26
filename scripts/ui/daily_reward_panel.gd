@@ -22,7 +22,7 @@ func _ready() -> void:
 	_claim = UiKit.button("Claim", Palette.PRIMARY, Palette.PRIMARY_DARK, 38, Vector2(0, 100))
 	_claim.pressed.connect(_on_claim)
 	content.add_child(_claim)
-	_bonus = UiKit.button("+%d bonus  ▶ Watch ad" % AdConfig.DAILY_AD_BONUS_COINS, Palette.GOLD, Palette.GOLD.darkened(0.25), 30, Vector2(0, 88))
+	_bonus = UiKit.button(L.f("+%d bonus  ▶ Watch ad", AdConfig.DAILY_AD_BONUS_COINS), Palette.GOLD, Palette.GOLD.darkened(0.25), 30, Vector2(0, 88))
 	_bonus.pressed.connect(_on_bonus)
 	content.add_child(_bonus)
 
@@ -64,7 +64,7 @@ func _refresh() -> void:
 		var today := i == pos and available
 		_grid.add_child(_tile(i, claimed, today))
 	_claim.disabled = not available
-	_claim.text = "Claim day %d" % (pos + 1) if available else "Come back tomorrow"
+	_claim.text = L.f("Claim day %d", pos + 1) if available else L.t("Come back tomorrow")
 	_bonus.visible = Progress.daily_ad_bonus_available()
 	_bonus.disabled = false
 
@@ -72,14 +72,14 @@ func _refresh() -> void:
 	var def := Progress.challenge_def()
 	_challenge_text.text = def["text"]
 	if c["done"]:
-		_challenge_state.text = "Done! +%d coins earned" % Daily.CHALLENGE_COINS
+		_challenge_state.text = L.f("Done! +%d coins earned", Daily.CHALLENGE_COINS)
 	else:
 		var goal := int(def["goal"])
 		var prog := int(c["progress"])
 		if def["stat"] in ["make_level", "chain", "classic_score"]:
-			_challenge_state.text = "Reward: %d coins" % Daily.CHALLENGE_COINS
+			_challenge_state.text = L.f("Reward: %d coins", Daily.CHALLENGE_COINS)
 		else:
-			_challenge_state.text = "%d / %d  ·  Reward: %d coins" % [mini(prog, goal), goal, Daily.CHALLENGE_COINS]
+			_challenge_state.text = L.f("%d / %d  ·  Reward: %d coins", [mini(prog, goal), goal, Daily.CHALLENGE_COINS])
 
 
 func _tile(i: int, claimed: bool, today: bool) -> Control:
@@ -103,7 +103,7 @@ func _tile(i: int, claimed: bool, today: bool) -> Control:
 	v.add_theme_constant_override("separation", 0)
 	p.add_child(v)
 	var fg := Color.WHITE if today else Palette.INK
-	v.add_child(UiKit.label("Day %d" % (i + 1), 20, Color(fg, 0.8)))
+	v.add_child(UiKit.label(L.f("Day %d", i + 1), 20, Color(fg, 0.8)))
 	var icon := UiKit.IconGlyph.new()
 	icon.icon = "check" if claimed else ("gift" if i == 6 else "coin")
 	icon.color = Palette.MINT_DARK if claimed else (Color.WHITE if today else Palette.PRIMARY)
@@ -111,7 +111,7 @@ func _tile(i: int, claimed: bool, today: bool) -> Control:
 	v.add_child(icon)
 	var txt := str(Daily.REWARDS[i])
 	if i == 6 and not Progress.owns(Daily.DAY7_SKIN):
-		txt = "Skin+%d" % Daily.REWARDS[i]
+		txt = L.f("Skin+%d", Daily.REWARDS[i])
 	v.add_child(UiKit.label(txt, 20, fg))
 	return p
 
@@ -120,10 +120,10 @@ func _on_claim() -> void:
 	var r := Progress.claim_daily()
 	if r.is_empty():
 		return
-	var sub := "+%d coins" % int(r["coins"])
+	var sub := L.f("+%d coins", int(r["coins"]))
 	if r["skin"] != "":
-		sub += " · Aurora skin unlocked!"
-	Toasts.show_toast("gift", "Reward claimed", sub)
+		sub += L.t(" · Aurora skin unlocked!")
+	Toasts.show_toast("gift", L.t("Reward claimed"), sub)
 	_refresh()
 	claimed.emit()
 
@@ -133,7 +133,7 @@ func _on_bonus() -> void:
 	Ads.show_rewarded("daily_bonus",
 		func(_p: String) -> void:
 			if Progress.claim_daily_ad_bonus():
-				Toasts.show_toast("gift", "Bonus claimed", "+%d coins" % AdConfig.DAILY_AD_BONUS_COINS),
+				Toasts.show_toast("gift", L.t("Bonus claimed"), L.f("+%d coins", AdConfig.DAILY_AD_BONUS_COINS)),
 		func(earned: bool) -> void:
 			if earned:
 				_refresh()

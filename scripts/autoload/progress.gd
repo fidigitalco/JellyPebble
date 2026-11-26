@@ -19,6 +19,7 @@ var date_override := ""   ## tests set this to simulate days
 
 
 func _ready() -> void:
+	L.apply()
 	Cosmetics.apply()
 
 

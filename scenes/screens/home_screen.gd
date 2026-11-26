@@ -63,7 +63,7 @@ func _ready() -> void:
 	var pb: Array = UiKit.content_button(Palette.PRIMARY, Palette.PRIMARY_DARK, Vector2(0, 150), 44)
 	var play: Button = pb[0]
 	pb[1].add_child(UiKit.label("Play", 64, Color.WHITE))
-	pb[1].add_child(UiKit.label("All levels done!" if all_done else "Level %d" % next_id, 26, Color(1, 1, 1, 0.85)))
+	pb[1].add_child(UiKit.label(L.t("All levels done!") if all_done else L.f("Level %d", next_id), 26, Color(1, 1, 1, 0.85)))
 	play.pressed.connect(func() -> void: play_level_pressed.emit(next_id))
 	col.add_child(play)
 	_breathe(play)
@@ -78,7 +78,7 @@ func _ready() -> void:
 	var classic: Button = cb[0]
 	classic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cb[1].add_child(UiKit.label("Continue" if has_save else "Classic", 36, Color.WHITE))
-	cb[1].add_child(UiKit.label("Best %d" % SaveManager.get_best_score(), 24, Color(1, 1, 1, 0.85)))
+	cb[1].add_child(UiKit.label(L.f("Best %d", SaveManager.get_best_score()), 24, Color(1, 1, 1, 0.85)))
 	classic.pressed.connect(func() -> void: classic_pressed.emit(has_save))
 	row.add_child(classic)
 

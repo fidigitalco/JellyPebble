@@ -32,17 +32,14 @@ func _ready() -> void:
 
 
 func show_level(id: int, obj: LevelObjective) -> void:
-	_title.text = "Level %d" % id
+	_title.text = L.f("Level %d", id)
 	var lvl := obj.target if obj.type == "reach_level" else 0
 	_art_holder.visible = lvl > 0
 	if lvl > 0:
 		_art.setup(lvl)
 		_art.scale = Vector2.ONE * (52.0 / PebbleDefs.radius(lvl))
-	var g := obj.describe()
-	if obj.has_move_limit():
-		g = g.replace(" in %d drops" % obj.max_drops, "")
-	_goal.text = g
-	_limit.text = "%d drops" % obj.max_drops if obj.has_move_limit() else "No drop limit"
+	_goal.text = obj.describe(false)
+	_limit.text = L.f("%d drops", obj.max_drops) if obj.has_move_limit() else L.t("No drop limit")
 	open()
 	await get_tree().create_timer(3.0).timeout
 	if visible:

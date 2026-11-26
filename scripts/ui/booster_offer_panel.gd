@@ -49,22 +49,22 @@ func show_offer(p_kind: String) -> void:
 	kind = p_kind
 	_icon.icon = kind
 	_icon.queue_redraw()
-	_title.text = Progress.BOOSTER_NAMES[kind]
-	_desc.text = DESCRIPTIONS[kind]
+	_title.text = L.t(Progress.BOOSTER_NAMES[kind])
+	_desc.text = L.t(DESCRIPTIONS[kind])
 	var price: int = Progress.BOOSTER_PRICES[kind]
 	var affordable := Progress.coins() >= price
-	_buy.text = "Buy for %d coins" % price if affordable else "Need %d coins" % price
+	_buy.text = L.f("Buy for %d coins", price) if affordable else L.f("Need %d coins", price)
 	_buy.disabled = not affordable
 	var left := Progress.booster_ads_left_today()
 	_ad.visible = left > 0
 	_ad.disabled = false
-	_ad.text = "Free  ▶ Watch ad  (%d left today)" % left
+	_ad.text = L.f("Free  ▶ Watch ad  (%d left today)", left)
 	open()
 
 
 func _on_buy() -> void:
 	if Progress.buy_booster(kind):
-		Toasts.show_toast(kind, "+1 %s" % Progress.BOOSTER_NAMES[kind])
+		Toasts.show_toast(kind, L.f("+1 %s", L.t(Progress.BOOSTER_NAMES[kind])))
 		_finish()
 
 
@@ -79,7 +79,7 @@ func _on_ad() -> void:
 	Ads.show_rewarded("booster",
 		func(_p: String) -> void:
 			if Progress.grant_booster_from_ad(k):
-				Toasts.show_toast(k, "+1 %s" % Progress.BOOSTER_NAMES[k]),
+				Toasts.show_toast(k, L.f("+1 %s", L.t(Progress.BOOSTER_NAMES[k]))),
 		func(earned: bool) -> void:
 			if earned:
 				_finish()

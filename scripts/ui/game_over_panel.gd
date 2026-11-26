@@ -60,7 +60,7 @@ func show_result(title: String, score: int, best: int, new_record: bool, goal_te
 	goal_label.text = goal_text
 	goal_label.visible = goal_text != ""
 	score_label.text = str(score)
-	best_label.text = "BEST %d" % best
+	best_label.text = L.f("BEST %d", best)
 	best_label.visible = best >= 0
 	record_label.visible = new_record
 	restart_button.text = "Play again" if best >= 0 else "Try again"

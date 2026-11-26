@@ -82,20 +82,20 @@ func progress_ratio() -> float:
 func short_text() -> String:
 	match type:
 		"score": return "%d / %d" % [mini(score, target), target]
-		"reach_level": return "Make it!" if not is_complete() else "Done!"
-		"merges": return "%d / %d merges" % [mini(merges, target), target]
-		"chain": return "Chain ×%d" % target
+		"reach_level": return L.t("Make it!") if not is_complete() else L.t("Done!")
+		"merges": return L.f("%d / %d merges", [mini(merges, target), target])
+		"chain": return L.f("Chain ×%d", target)
 	return ""
 
 
 ## Sentence used on level intro / result cards.
-func describe() -> String:
+func describe(include_limit: bool = true) -> String:
 	var s := ""
 	match type:
-		"score": s = "Score %d points" % target
-		"reach_level": s = "Create a %s" % PebbleDefs.display_name(target)
-		"merges": s = "Make %d merges" % target
-		"chain": s = "Make a chain of %d merges" % target
-	if has_move_limit():
-		s += " in %d drops" % max_drops
+		"score": s = L.f("Score %d points", target)
+		"reach_level": s = L.f("Create a %s", PebbleDefs.display_name(target))
+		"merges": s = L.f("Make %d merges", target)
+		"chain": s = L.f("Make a chain of %d merges", target)
+	if include_limit and has_move_limit():
+		s = L.f("%s in %d drops", [s, max_drops])
 	return s

@@ -89,8 +89,8 @@ func _ready() -> void:
 
 
 func show_result(level_id: int, goal_text: String, score: int, has_next: bool, coins: int, booster: String) -> void:
-	title_label.text = "Level %d" % level_id
-	booster_label.text = "+1 %s booster!" % Progress.BOOSTER_NAMES.get(booster, "") if booster != "" else ""
+	title_label.text = L.f("Level %d", level_id)
+	booster_label.text = L.f("+1 %s booster!", L.t(Progress.BOOSTER_NAMES.get(booster, ""))) if booster != "" else ""
 	booster_label.visible = booster != ""
 	_coins = coins
 	_doubled = false
@@ -102,7 +102,7 @@ func show_result(level_id: int, goal_text: String, score: int, has_next: bool, c
 	tw.tween_interval(0.35)
 	tw.tween_method(func(v: float) -> void: coins_row.set_text("+%d" % int(v)), 0.0, float(coins), 0.6)
 	goal_label.text = goal_text
-	score_label.text = "Score %d" % score
+	score_label.text = L.f("Score %d", score)
 	next_button.visible = has_next
 	open()
 	_confetti.burst()

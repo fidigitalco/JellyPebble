@@ -113,7 +113,7 @@ func reset_score() -> void:
 
 
 func set_best(value: int) -> void:
-	best_label.text = "BEST %d" % value
+	best_label.text = L.f("BEST %d", value)
 
 
 func show_classic(best: int) -> void:
@@ -138,10 +138,10 @@ func show_level(id: int, obj: LevelObjective) -> void:
 
 func update_objective(obj: LevelObjective) -> void:
 	if obj.type == "reach_level":
-		goal_label.text = "Make %s" % PebbleDefs.display_name(obj.target) if not obj.is_complete() else "Done!"
+		goal_label.text = L.f("Make %s", PebbleDefs.display_name(obj.target)) if not obj.is_complete() else L.t("Done!")
 	else:
 		goal_label.text = obj.short_text()
-	goal_label.text = "Lv %d · %s" % [_level_id, goal_label.text]
+	goal_label.text = L.f("Lv %d · %s", [_level_id, goal_label.text])
 	goal_bar.visible = obj.type != "reach_level"
 	goal_bar.value = obj.progress_ratio() * 100.0
 	if obj.has_move_limit():

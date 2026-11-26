@@ -11,6 +11,7 @@ func _ready() -> void:
 	_row("Music", "music")
 	_row("Sound effects", "sfx")
 	_row("Vibration", "vibration")
+	_language_row()
 	if Ads.privacy_options_required():
 		var privacy := UiKit.button("Privacy & ad choices", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
 		privacy.pressed.connect(func() -> void: Ads.show_privacy_options())
@@ -38,6 +39,32 @@ func _ready() -> void:
 	close_btn.pressed.connect(close)
 	content.add_child(close_btn)
 	content.add_child(UiKit.label("JellyPebble v%s" % ProjectSettings.get_setting("application/config/version", "0.1"), 18, Palette.INK_SOFT))
+
+
+func _language_row() -> void:
+	content.add_child(UiKit.label("Language", 28, Palette.INK_SOFT))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	content.add_child(grid)
+	var cur := L.current()
+	for code in L.LANGUAGES:
+		var active: bool = code == cur
+		var b := UiKit.button(L.LANGUAGE_NAMES[code],
+			Palette.ACCENT if active else Palette.CARD,
+			Palette.ACCENT_DARK if active else Color("#ead9d6"), 26, Vector2(0, 72), 24)
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # names stay native
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			if code == L.current():
+				return
+			L.set_language(code)
+			close()
+			var root := get_tree().current_scene
+			if root and root.has_method("show_home"):
+				root.show_home())
+		grid.add_child(b)
 
 
 func _row(title: String, key: String) -> void:

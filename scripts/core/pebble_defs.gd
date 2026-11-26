@@ -53,8 +53,9 @@ static func color(level: int) -> Color:
 	return COLORS[i]
 
 
+## Translated name for display.
 static func display_name(level: int) -> String:
-	return NAMES[clampi(level, 1, MAX_LEVEL) - 1]
+	return L.t(NAMES[clampi(level, 1, MAX_LEVEL) - 1])
 
 
 static func merge_score(new_level: int) -> int:
