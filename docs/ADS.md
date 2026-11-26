@@ -41,7 +41,7 @@ The reward is granted only from the SDK's *user earned reward* callback. Skipped
 1. **Create the iOS rewarded ad unit** and paste its ID into `scripts/core/ad_config.gd` → `PROD_REWARDED["iOS"]`. Until then, a **store** iOS build has ads disabled. That is safe, but it earns nothing.
 2. **Privacy & messaging → create messages** for both apps:
    - **European regulations (GDPR)** consent message. This is required to serve ads in the EEA, the UK and Switzerland.
-   - **IDFA explainer** (iOS). This makes the SDK show Apple's tracking prompt (ATT). The prompt's text is already in Info.plist (`NSUserTrackingUsageDescription`).
+   - **IDFA explainer** (iOS, optional). This makes the SDK show Apple's tracking prompt (ATT). Before enabling it, add `NSUserTrackingUsageDescription` back to `application/additional_plist_content` in both iOS presets, upload a new build, and change App Privacy to "used for tracking" for Device ID and Advertising Data. It was removed in build 9 because the app does not track and App Store Connect requires the two to match.
    - Right now the device log shows *"no form(s) configured for the input app ID"*. The game handles this case and still initializes ads.
 3. **app-ads.txt:** add the line AdMob gives you to `https://<your-site>/app-ads.txt`, and set that site as the developer website in App Store Connect and Google Play.
 4. **Link the apps to the stores** in AdMob once they are published.
@@ -55,7 +55,7 @@ The reward is granted only from the SDK's *user earned reward* callback. Skipped
 ## Building
 
 - **iOS (device test):** `tools/deploy_ios.sh`. It uses test ads. The plugin adds GoogleMobileAds and UMP through Swift Package Manager automatically.
-- **iOS (App Store):** export the **iOS Store** preset, archive in Xcode (Product → Archive), then upload.
+- **iOS (App Store):** bump `application/version` (the build number) in `export_presets.cfg`, then run `tools/release_ios.sh`. It exports the **iOS Store** preset, archives the app, and uploads it to App Store Connect.
 - **Android:**
   - Needs a **Gradle build**. In the editor, run *Project → Install Android Build Template* once.
   - Set up a release keystore under *Editor Settings → Export → Android*.
@@ -67,7 +67,7 @@ The reward is granted only from the SDK's *user earned reward* callback. Skipped
 On an iPhone XS (iOS 18.7), development build:
 - the SDK initialized;
 - the test rewarded ad **loaded** (`success to load RewardedAd` in the device log);
-- Info.plist contains the App ID, 50 SKAdNetwork IDs, the ATT text and `ITSAppUsesNonExemptEncryption=false`.
+- Info.plist contains the App ID, 50 SKAdNetwork IDs and `ITSAppUsesNonExemptEncryption=false`. There is no ATT text since build 9, because the app does no tracking.
 
 ### Fixed: crash on exit
 
