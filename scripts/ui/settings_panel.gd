@@ -1,0 +1,46 @@
+class_name SettingsPanel
+extends OverlayPanel
+## Settings: music, sound effects, vibration, progress reset.
+## Privacy / ad consent options arrive with ads (Phase 4).
+
+
+func _ready() -> void:
+	content.add_child(UiKit.label("Settings", 52, Palette.INK))
+	spacer(6)
+	_row("Music", "music")
+	_row("Sound effects", "sfx")
+	_row("Vibration", "vibration")
+	spacer(6)
+	var reset := UiKit.button("Reset progress", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
+	reset.add_theme_color_override("font_color", Palette.DANGER)
+	var armed := [false]
+	reset.pressed.connect(func() -> void:
+		if not armed[0]:
+			armed[0] = true
+			reset.text = "Tap again to erase everything"
+			return
+		SaveManager.reset_all()
+		Cosmetics.apply()
+		Progress.coins_changed.emit(Progress.coins())
+		Progress.cosmetics_changed.emit()
+		close()
+		var root := get_tree().current_scene
+		if root and root.has_method("show_home"):
+			root.show_home())
+	content.add_child(reset)
+	spacer(4)
+	var close_btn := UiKit.button("Done", Palette.MINT, Palette.MINT_DARK, 36, Vector2(0, 96))
+	close_btn.pressed.connect(close)
+	content.add_child(close_btn)
+	content.add_child(UiKit.label("JellyPebble v%s" % ProjectSettings.get_setting("application/config/version", "0.1"), 18, Palette.INK_SOFT))
+
+
+func _row(title: String, key: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	content.add_child(row)
+	var l := UiKit.label(title, 32, Palette.INK, HORIZONTAL_ALIGNMENT_LEFT)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	row.add_child(UiKit.toggle(bool(SaveManager.get_setting(key, true)),
+		func(on: bool) -> void: SaveManager.set_setting(key, on)))

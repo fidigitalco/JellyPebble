@@ -1,0 +1,2026 @@
+{
+ "version": 1,
+ "levels": [
+  {
+   "id": 1,
+   "goal": {
+    "type": "merges",
+    "target": 3
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 7919,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 2,
+   "goal": {
+    "type": "score",
+    "target": 50
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 15838,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 3,
+   "goal": {
+    "type": "reach_level",
+    "target": 4
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 23757,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 4,
+   "goal": {
+    "type": "merges",
+    "target": 6
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 31676,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 5,
+   "goal": {
+    "type": "reach_level",
+    "target": 5
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 39595,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 6,
+   "goal": {
+    "type": "score",
+    "target": 120
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 47514,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 7,
+   "goal": {
+    "type": "chain",
+    "target": 2
+   },
+   "max_drops": 0,
+   "spawn_max": 3,
+   "seed": 55433,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 8,
+   "goal": {
+    "type": "reach_level",
+    "target": 5
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 63352,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 9,
+   "goal": {
+    "type": "score",
+    "target": 200
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 71271,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 10,
+   "goal": {
+    "type": "reach_level",
+    "target": 6
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 79190,
+   "coins": 20,
+   "board": []
+  },
+  {
+   "id": 11,
+   "goal": {
+    "type": "merges",
+    "target": 8
+   },
+   "max_drops": 25,
+   "spawn_max": 4,
+   "seed": 87109,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 12,
+   "goal": {
+    "type": "reach_level",
+    "target": 5
+   },
+   "max_drops": 20,
+   "spawn_max": 4,
+   "seed": 95028,
+   "coins": 40,
+   "board": [
+    {
+     "level": 3,
+     "x": 214.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 308.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 402.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 496.0,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "goal": {
+    "type": "score",
+    "target": 250
+   },
+   "max_drops": 35,
+   "spawn_max": 4,
+   "seed": 102947,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 14,
+   "goal": {
+    "type": "chain",
+    "target": 2
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 110866,
+   "coins": 30,
+   "board": [
+    {
+     "level": 1,
+     "x": 234.0,
+     "y": 1128
+    },
+    {
+     "level": 2,
+     "x": 290.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 364.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 458.0,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "goal": {
+    "type": "reach_level",
+    "target": 6
+   },
+   "max_drops": 40,
+   "spawn_max": 4,
+   "seed": 118785,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 16,
+   "goal": {
+    "type": "merges",
+    "target": 12
+   },
+   "max_drops": 35,
+   "spawn_max": 4,
+   "seed": 126704,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 17,
+   "goal": {
+    "type": "score",
+    "target": 350
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 134623,
+   "coins": 30,
+   "board": [
+    {
+     "level": 4,
+     "x": 222.0,
+     "y": 1100
+    },
+    {
+     "level": 2,
+     "x": 306.0,
+     "y": 1120
+    },
+    {
+     "level": 5,
+     "x": 402.0,
+     "y": 1088
+    },
+    {
+     "level": 3,
+     "x": 508.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "goal": {
+    "type": "chain",
+    "target": 3
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 142542,
+   "coins": 30,
+   "board": []
+  },
+  {
+   "id": 19,
+   "goal": {
+    "type": "reach_level",
+    "target": 6
+   },
+   "max_drops": 32,
+   "spawn_max": 4,
+   "seed": 150461,
+   "coins": 40,
+   "board": [
+    {
+     "level": 5,
+     "x": 266.0,
+     "y": 1088
+    },
+    {
+     "level": 3,
+     "x": 372.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 466.0,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "goal": {
+    "type": "score",
+    "target": 500
+   },
+   "max_drops": 50,
+   "spawn_max": 4,
+   "seed": 158380,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 21,
+   "goal": {
+    "type": "reach_level",
+    "target": 7
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 166299,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 22,
+   "goal": {
+    "type": "merges",
+    "target": 15
+   },
+   "max_drops": 40,
+   "spawn_max": 5,
+   "seed": 174218,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 23,
+   "goal": {
+    "type": "chain",
+    "target": 3
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 182137,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 24,
+   "goal": {
+    "type": "score",
+    "target": 600
+   },
+   "max_drops": 55,
+   "spawn_max": 5,
+   "seed": 190056,
+   "coins": 50,
+   "board": [
+    {
+     "level": 5,
+     "x": 150.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 266.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 360.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 454.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 570.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "goal": {
+    "type": "reach_level",
+    "target": 7
+   },
+   "max_drops": 50,
+   "spawn_max": 5,
+   "seed": 197975,
+   "coins": 50,
+   "board": [
+    {
+     "level": 6,
+     "x": 244.0,
+     "y": 1074
+    },
+    {
+     "level": 4,
+     "x": 374.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 490.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "goal": {
+    "type": "merges",
+    "target": 20
+   },
+   "max_drops": 45,
+   "spawn_max": 5,
+   "seed": 205894,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 27,
+   "goal": {
+    "type": "score",
+    "target": 800
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 213813,
+   "coins": 40,
+   "board": []
+  },
+  {
+   "id": 28,
+   "goal": {
+    "type": "chain",
+    "target": 3
+   },
+   "max_drops": 30,
+   "spawn_max": 5,
+   "seed": 221732,
+   "coins": 50,
+   "board": [
+    {
+     "level": 2,
+     "x": 212.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 286.0,
+     "y": 1110
+    },
+    {
+     "level": 2,
+     "x": 360.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 434.0,
+     "y": 1110
+    },
+    {
+     "level": 2,
+     "x": 508.0,
+     "y": 1120
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "goal": {
+    "type": "reach_level",
+    "target": 7
+   },
+   "max_drops": 45,
+   "spawn_max": 5,
+   "seed": 229651,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 30,
+   "goal": {
+    "type": "score",
+    "target": 1000
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 237570,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 31,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 245489,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 32,
+   "goal": {
+    "type": "merges",
+    "target": 25
+   },
+   "max_drops": 50,
+   "spawn_max": 5,
+   "seed": 253408,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 33,
+   "goal": {
+    "type": "chain",
+    "target": 4
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 261327,
+   "coins": 50,
+   "board": []
+  },
+  {
+   "id": 34,
+   "goal": {
+    "type": "score",
+    "target": 1100
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 269246,
+   "coins": 60,
+   "board": [
+    {
+     "level": 6,
+     "x": 218.0,
+     "y": 1074
+    },
+    {
+     "level": 5,
+     "x": 360.0,
+     "y": 1088
+    },
+    {
+     "level": 6,
+     "x": 502.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 277165,
+   "coins": 60,
+   "board": [
+    {
+     "level": 7,
+     "x": 218.0,
+     "y": 1058
+    },
+    {
+     "level": 5,
+     "x": 376.0,
+     "y": 1088
+    },
+    {
+     "level": 6,
+     "x": 518.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "goal": {
+    "type": "merges",
+    "target": 30
+   },
+   "max_drops": 55,
+   "spawn_max": 5,
+   "seed": 285084,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 37,
+   "goal": {
+    "type": "score",
+    "target": 1300
+   },
+   "max_drops": 85,
+   "spawn_max": 5,
+   "seed": 293003,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 38,
+   "goal": {
+    "type": "chain",
+    "target": 4
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 300922,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 39,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 65,
+   "spawn_max": 5,
+   "seed": 308841,
+   "coins": 60,
+   "board": [
+    {
+     "level": 7,
+     "x": 282.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 454.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "goal": {
+    "type": "score",
+    "target": 1500
+   },
+   "max_drops": 90,
+   "spawn_max": 5,
+   "seed": 316760,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 41,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 70,
+   "spawn_max": 5,
+   "seed": 324679,
+   "coins": 70,
+   "board": [
+    {
+     "level": 7,
+     "x": 188.0,
+     "y": 1058
+    },
+    {
+     "level": 4,
+     "x": 334.0,
+     "y": 1100
+    },
+    {
+     "level": 6,
+     "x": 464.0,
+     "y": 1074
+    },
+    {
+     "level": 3,
+     "x": 584.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "goal": {
+    "type": "merges",
+    "target": 35
+   },
+   "max_drops": 60,
+   "spawn_max": 5,
+   "seed": 332598,
+   "coins": 70,
+   "board": []
+  },
+  {
+   "id": 43,
+   "goal": {
+    "type": "chain",
+    "target": 4
+   },
+   "max_drops": 50,
+   "spawn_max": 5,
+   "seed": 340517,
+   "coins": 70,
+   "board": [
+    {
+     "level": 3,
+     "x": 172.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 266.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 360.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 454.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 548.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "goal": {
+    "type": "score",
+    "target": 1700
+   },
+   "max_drops": 95,
+   "spawn_max": 5,
+   "seed": 348436,
+   "coins": 70,
+   "board": []
+  },
+  {
+   "id": 45,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 120,
+   "spawn_max": 5,
+   "seed": 356355,
+   "coins": 70,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 376.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 548.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "goal": {
+    "type": "merges",
+    "target": 40
+   },
+   "max_drops": 65,
+   "spawn_max": 5,
+   "seed": 364274,
+   "coins": 70,
+   "board": []
+  },
+  {
+   "id": 47,
+   "goal": {
+    "type": "score",
+    "target": 1900
+   },
+   "max_drops": 100,
+   "spawn_max": 5,
+   "seed": 372193,
+   "coins": 70,
+   "board": [
+    {
+     "level": 6,
+     "x": 188.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 360.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 532.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 380112,
+   "coins": 60,
+   "board": []
+  },
+  {
+   "id": 49,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 50,
+   "spawn_max": 5,
+   "seed": 388031,
+   "coins": 70,
+   "board": [
+    {
+     "level": 7,
+     "x": 166.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 338.0,
+     "y": 1074
+    },
+    {
+     "level": 5,
+     "x": 480.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 596.0,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "goal": {
+    "type": "score",
+    "target": 2200
+   },
+   "max_drops": 110,
+   "spawn_max": 5,
+   "seed": 395950,
+   "coins": 70,
+   "board": []
+  },
+  {
+   "id": 51,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 140,
+   "spawn_max": 5,
+   "seed": 403869,
+   "coins": 80,
+   "board": [
+    {
+     "level": 8,
+     "x": 266.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 470.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "goal": {
+    "type": "merges",
+    "target": 45
+   },
+   "max_drops": 70,
+   "spawn_max": 5,
+   "seed": 411788,
+   "coins": 80,
+   "board": []
+  },
+  {
+   "id": 53,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 100,
+   "spawn_max": 5,
+   "seed": 419707,
+   "coins": 80,
+   "board": [
+    {
+     "level": 2,
+     "x": 192.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 266.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 360.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 454.0,
+     "y": 1110
+    },
+    {
+     "level": 2,
+     "x": 528.0,
+     "y": 1120
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "goal": {
+    "type": "score",
+    "target": 2400
+   },
+   "max_drops": 110,
+   "spawn_max": 5,
+   "seed": 427626,
+   "coins": 80,
+   "board": []
+  },
+  {
+   "id": 55,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 95,
+   "spawn_max": 5,
+   "seed": 435545,
+   "coins": 80,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 392.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "goal": {
+    "type": "merges",
+    "target": 50
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 443464,
+   "coins": 80,
+   "board": []
+  },
+  {
+   "id": 57,
+   "goal": {
+    "type": "score",
+    "target": 2700
+   },
+   "max_drops": 120,
+   "spawn_max": 5,
+   "seed": 451383,
+   "coins": 80,
+   "board": [
+    {
+     "level": 7,
+     "x": 250.0,
+     "y": 1058
+    },
+    {
+     "level": 8,
+     "x": 454.0,
+     "y": 1042
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 459302,
+   "coins": 80,
+   "board": [
+    {
+     "level": 4,
+     "x": 180.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 296.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 412.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 528.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 120,
+   "spawn_max": 5,
+   "seed": 467221,
+   "coins": 80,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 376.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 548.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "goal": {
+    "type": "score",
+    "target": 3200
+   },
+   "max_drops": 130,
+   "spawn_max": 5,
+   "seed": 475140,
+   "coins": 80,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 376.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 548.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "goal": {
+    "type": "merges",
+    "target": 20
+   },
+   "max_drops": 36,
+   "spawn_max": 3,
+   "seed": 483059,
+   "coins": 90,
+   "board": []
+  },
+  {
+   "id": 62,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 70,
+   "spawn_max": 5,
+   "seed": 490978,
+   "coins": 90,
+   "board": [
+    {
+     "level": 6,
+     "x": 266.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 438.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "goal": {
+    "type": "score",
+    "target": 1500
+   },
+   "max_drops": 60,
+   "spawn_max": 5,
+   "seed": 498897,
+   "coins": 90,
+   "board": [
+    {
+     "level": 5,
+     "x": 218.0,
+     "y": 1088
+    },
+    {
+     "level": 6,
+     "x": 360.0,
+     "y": 1074
+    },
+    {
+     "level": 5,
+     "x": 502.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "goal": {
+    "type": "chain",
+    "target": 4
+   },
+   "max_drops": 55,
+   "spawn_max": 3,
+   "seed": 506816,
+   "coins": 90,
+   "board": []
+  },
+  {
+   "id": 65,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 150,
+   "spawn_max": 5,
+   "seed": 514735,
+   "coins": 90,
+   "board": []
+  },
+  {
+   "id": 66,
+   "goal": {
+    "type": "merges",
+    "target": 55
+   },
+   "max_drops": 80,
+   "spawn_max": 5,
+   "seed": 522654,
+   "coins": 90,
+   "board": []
+  },
+  {
+   "id": 67,
+   "goal": {
+    "type": "score",
+    "target": 3000
+   },
+   "max_drops": 120,
+   "spawn_max": 5,
+   "seed": 530573,
+   "coins": 90,
+   "board": []
+  },
+  {
+   "id": 68,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 120,
+   "spawn_max": 5,
+   "seed": 538492,
+   "coins": 90,
+   "board": [
+    {
+     "level": 3,
+     "x": 150.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 244.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 360.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 476.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 570.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 110,
+   "spawn_max": 5,
+   "seed": 546411,
+   "coins": 90,
+   "board": [
+    {
+     "level": 8,
+     "x": 266.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 470.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "goal": {
+    "type": "score",
+    "target": 3300
+   },
+   "max_drops": 140,
+   "spawn_max": 5,
+   "seed": 554330,
+   "coins": 90,
+   "board": [
+    {
+     "level": 7,
+     "x": 188.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 360.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 532.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 55,
+   "spawn_max": 5,
+   "seed": 562249,
+   "coins": 100,
+   "board": [
+    {
+     "level": 7,
+     "x": 218.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 390.0,
+     "y": 1074
+    },
+    {
+     "level": 5,
+     "x": 532.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "goal": {
+    "type": "merges",
+    "target": 30
+   },
+   "max_drops": 40,
+   "spawn_max": 3,
+   "seed": 570168,
+   "coins": 100,
+   "board": []
+  },
+  {
+   "id": 73,
+   "goal": {
+    "type": "chain",
+    "target": 4
+   },
+   "max_drops": 0,
+   "spawn_max": 5,
+   "seed": 578087,
+   "coins": 90,
+   "board": [
+    {
+     "level": 2,
+     "x": 202.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 276.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 370.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 486.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "goal": {
+    "type": "score",
+    "target": 1800
+   },
+   "max_drops": 80,
+   "spawn_max": 5,
+   "seed": 586006,
+   "coins": 100,
+   "board": [
+    {
+     "level": 8,
+     "x": 282.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 470.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 115,
+   "spawn_max": 5,
+   "seed": 593925,
+   "coins": 100,
+   "board": [
+    {
+     "level": 7,
+     "x": 172.0,
+     "y": 1058
+    },
+    {
+     "level": 8,
+     "x": 376.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "goal": {
+    "type": "merges",
+    "target": 60
+   },
+   "max_drops": 85,
+   "spawn_max": 5,
+   "seed": 601844,
+   "coins": 100,
+   "board": []
+  },
+  {
+   "id": 77,
+   "goal": {
+    "type": "score",
+    "target": 3600
+   },
+   "max_drops": 135,
+   "spawn_max": 5,
+   "seed": 609763,
+   "coins": 100,
+   "board": []
+  },
+  {
+   "id": 78,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 100,
+   "spawn_max": 5,
+   "seed": 617682,
+   "coins": 100,
+   "board": []
+  },
+  {
+   "id": 79,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 80,
+   "spawn_max": 5,
+   "seed": 625601,
+   "coins": 100,
+   "board": [
+    {
+     "level": 8,
+     "x": 202.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 406.0,
+     "y": 1058
+    },
+    {
+     "level": 5,
+     "x": 564.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "goal": {
+    "type": "score",
+    "target": 3800
+   },
+   "max_drops": 135,
+   "spawn_max": 5,
+   "seed": 633520,
+   "coins": 100,
+   "board": [
+    {
+     "level": 8,
+     "x": 266.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 470.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "goal": {
+    "type": "reach_level",
+    "target": 8
+   },
+   "max_drops": 50,
+   "spawn_max": 5,
+   "seed": 641439,
+   "coins": 110,
+   "board": [
+    {
+     "level": 7,
+     "x": 166.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 338.0,
+     "y": 1074
+    },
+    {
+     "level": 4,
+     "x": 468.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 584.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "goal": {
+    "type": "merges",
+    "target": 40
+   },
+   "max_drops": 50,
+   "spawn_max": 4,
+   "seed": 649358,
+   "coins": 110,
+   "board": []
+  },
+  {
+   "id": 83,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 60,
+   "spawn_max": 5,
+   "seed": 657277,
+   "coins": 110,
+   "board": [
+    {
+     "level": 3,
+     "x": 172.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 266.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 360.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 454.0,
+     "y": 1100
+    },
+    {
+     "level": 3,
+     "x": 548.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "goal": {
+    "type": "score",
+    "target": 2200
+   },
+   "max_drops": 90,
+   "spawn_max": 5,
+   "seed": 665196,
+   "coins": 110,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 392.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 75,
+   "spawn_max": 5,
+   "seed": 673115,
+   "coins": 110,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 392.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "goal": {
+    "type": "merges",
+    "target": 65
+   },
+   "max_drops": 90,
+   "spawn_max": 5,
+   "seed": 681034,
+   "coins": 110,
+   "board": []
+  },
+  {
+   "id": 87,
+   "goal": {
+    "type": "score",
+    "target": 4000
+   },
+   "max_drops": 140,
+   "spawn_max": 5,
+   "seed": 688953,
+   "coins": 110,
+   "board": []
+  },
+  {
+   "id": 88,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 80,
+   "spawn_max": 5,
+   "seed": 696872,
+   "coins": 110,
+   "board": []
+  },
+  {
+   "id": 89,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 100,
+   "spawn_max": 5,
+   "seed": 704791,
+   "coins": 110,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 376.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 548.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "goal": {
+    "type": "score",
+    "target": 3900
+   },
+   "max_drops": 150,
+   "spawn_max": 5,
+   "seed": 712710,
+   "coins": 110,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 376.0,
+     "y": 1074
+    },
+    {
+     "level": 7,
+     "x": 548.0,
+     "y": 1058
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "goal": {
+    "type": "merges",
+    "target": 70
+   },
+   "max_drops": 95,
+   "spawn_max": 5,
+   "seed": 720629,
+   "coins": 120,
+   "board": []
+  },
+  {
+   "id": 92,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 80,
+   "spawn_max": 5,
+   "seed": 728548,
+   "coins": 120,
+   "board": [
+    {
+     "level": 8,
+     "x": 188.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 392.0,
+     "y": 1058
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "goal": {
+    "type": "chain",
+    "target": 6
+   },
+   "max_drops": 90,
+   "spawn_max": 5,
+   "seed": 736467,
+   "coins": 120,
+   "board": [
+    {
+     "level": 2,
+     "x": 150.0,
+     "y": 1120
+    },
+    {
+     "level": 3,
+     "x": 224.0,
+     "y": 1110
+    },
+    {
+     "level": 4,
+     "x": 318.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 434.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 550.0,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "goal": {
+    "type": "score",
+    "target": 4400
+   },
+   "max_drops": 145,
+   "spawn_max": 5,
+   "seed": 744386,
+   "coins": 120,
+   "board": []
+  },
+  {
+   "id": 95,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 55,
+   "spawn_max": 5,
+   "seed": 752305,
+   "coins": 120,
+   "board": [
+    {
+     "level": 7,
+     "x": 172.0,
+     "y": 1058
+    },
+    {
+     "level": 8,
+     "x": 376.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 564.0,
+     "y": 1074
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "goal": {
+    "type": "merges",
+    "target": 75
+   },
+   "max_drops": 100,
+   "spawn_max": 5,
+   "seed": 760224,
+   "coins": 120,
+   "board": []
+  },
+  {
+   "id": 97,
+   "goal": {
+    "type": "score",
+    "target": 3900
+   },
+   "max_drops": 150,
+   "spawn_max": 5,
+   "seed": 768143,
+   "coins": 120,
+   "board": [
+    {
+     "level": 7,
+     "x": 250.0,
+     "y": 1058
+    },
+    {
+     "level": 8,
+     "x": 454.0,
+     "y": 1042
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "goal": {
+    "type": "chain",
+    "target": 5
+   },
+   "max_drops": 70,
+   "spawn_max": 5,
+   "seed": 776062,
+   "coins": 120,
+   "board": [
+    {
+     "level": 4,
+     "x": 180.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 296.0,
+     "y": 1088
+    },
+    {
+     "level": 4,
+     "x": 412.0,
+     "y": 1100
+    },
+    {
+     "level": 5,
+     "x": 528.0,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "goal": {
+    "type": "reach_level",
+    "target": 9
+   },
+   "max_drops": 85,
+   "spawn_max": 5,
+   "seed": 783981,
+   "coins": 120,
+   "board": [
+    {
+     "level": 8,
+     "x": 176.0,
+     "y": 1042
+    },
+    {
+     "level": 6,
+     "x": 364.0,
+     "y": 1074
+    },
+    {
+     "level": 5,
+     "x": 506.0,
+     "y": 1088
+    },
+    {
+     "level": 3,
+     "x": 612.0,
+     "y": 1110
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "goal": {
+    "type": "reach_level",
+    "target": 10
+   },
+   "max_drops": 0,
+   "spawn_max": 4,
+   "seed": 791900,
+   "coins": 110,
+   "board": [
+    {
+     "level": 9,
+     "x": 250.0,
+     "y": 1024
+    },
+    {
+     "level": 8,
+     "x": 488.0,
+     "y": 1042
+    },
+    {
+     "level": 7,
+     "x": 282.0,
+     "y": 800
+    },
+    {
+     "level": 6,
+     "x": 454.0,
+     "y": 816
+    }
+   ]
+  }
+ ]
+}
