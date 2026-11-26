@@ -81,6 +81,7 @@ func _run_all() -> void:
 		"test_continue_out_of_drops",
 		"test_continue_no_double_coins",
 		"test_ad_placement_limits",
+		"test_ads_disabled_hides_buttons",
 		"test_i18n_basics",
 		"test_i18n_coverage",
 	]:
@@ -997,3 +998,12 @@ func test_i18n_coverage() -> void:
 		counts.append(TranslationServer.get_translation_object(lang).get_message_count())
 	check(counts[0] == counts[1] and counts[1] == counts[2] and counts[2] == counts[3], "same key count in all languages %s" % [counts])
 	L.set_language("en")
+
+
+func test_ads_disabled_hides_buttons() -> void:
+	Ads.provider = "none"
+	var g := await _overflow_game()
+	check(g.state == Game.State.OVER and not g.game_over_panel.continue_button.visible, "no continue button without ads")
+	check(g.game_over_panel.restart_button.visible, "restart still there")
+	await _free_game(g)
+	Ads.provider = "dev"

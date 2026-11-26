@@ -409,7 +409,7 @@ func _trigger_game_over(reason: String = "Out of room!") -> void:
 	round_over.emit(score)
 	await get_tree().create_timer(0.8).timeout
 	if state == State.OVER and is_inside_tree():
-		var offer := "" if continue_used else ("drops" if reason == "Out of drops!" else "rescue")
+		var offer := "" if continue_used or not Ads.ads_enabled() else ("drops" if reason == "Out of drops!" else "rescue")
 		if mode == "classic":
 			game_over_panel.show_result(reason, score, SaveManager.get_best_score(), record, "", last_coins_earned, offer)
 		else:

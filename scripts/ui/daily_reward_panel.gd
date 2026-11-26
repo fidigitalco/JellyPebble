@@ -65,7 +65,7 @@ func _refresh() -> void:
 		_grid.add_child(_tile(i, claimed, today))
 	_claim.disabled = not available
 	_claim.text = L.f("Claim day %d", pos + 1) if available else L.t("Come back tomorrow")
-	_bonus.visible = Progress.daily_ad_bonus_available()
+	_bonus.visible = Progress.daily_ad_bonus_available() and Ads.ads_enabled()
 	_bonus.disabled = false
 
 	var c := Progress.challenge()

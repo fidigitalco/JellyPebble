@@ -56,7 +56,7 @@ func show_offer(p_kind: String) -> void:
 	_buy.text = L.f("Buy for %d coins", price) if affordable else L.f("Need %d coins", price)
 	_buy.disabled = not affordable
 	var left := Progress.booster_ads_left_today()
-	_ad.visible = left > 0
+	_ad.visible = left > 0 and Ads.ads_enabled()
 	_ad.disabled = false
 	_ad.text = L.f("Free  ▶ Watch ad  (%d left today)", left)
 	open()

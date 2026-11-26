@@ -67,6 +67,12 @@ func _log(msg: String) -> void:
 
 # ------------------------------------------------------------------ public API
 
+## False when this build has no rewarded ad unit (e.g. a store build before the
+## production id is set). UI hides every "Watch ad" button in that case.
+func ads_enabled() -> bool:
+	return provider != "none"
+
+
 func is_rewarded_available() -> bool:
 	match provider:
 		"dev": return true

@@ -94,7 +94,7 @@ func show_result(level_id: int, goal_text: String, score: int, has_next: bool, c
 	booster_label.visible = booster != ""
 	_coins = coins
 	_doubled = false
-	double_button.visible = coins > 0
+	double_button.visible = coins > 0 and Ads.ads_enabled()
 	double_button.disabled = false
 	double_button.text = "Double coins  ▶ Watch ad"
 	coins_row.set_text("+0")
