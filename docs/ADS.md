@@ -60,7 +60,17 @@ The reward is granted only from the SDK's *user earned reward* callback. Skipped
   - Needs a **Gradle build**. In the editor, run *Project → Install Android Build Template* once.
   - Set up a release keystore under *Editor Settings → Export → Android*.
   - Then export the **Android** preset (APK, test ads) or the **Android Store** preset (AAB, real ads).
-  - Requirements: minSdk 24, targetSdk 35. The Android build is **not yet verified on a device**.
+  - Requirements: minSdk 24, targetSdk 36, and **Java 21** (Gradle fails on Java 25: "Unsupported class file major version 69").
+  - Store build command:
+    ```sh
+    K=~/Projects/JellyPebble-android-keys
+    GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$K/jellypebble-upload.jks \
+    GODOT_ANDROID_KEYSTORE_RELEASE_USER=jellypebble \
+    GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=<storePassword from $K/keystore.properties> \
+    godot --headless --install-android-build-template --export-release "Android Store" export/android_store/JellyPebble.aab
+    ```
+  - The upload keystore lives **outside the repo** in `~/Projects/JellyPebble-android-keys/`. Back it up: losing it means asking Google for an upload-key reset.
+  - The Android build is **not yet verified on a device**.
 
 ## Verified so far
 

@@ -2,3 +2,6 @@
 export/
 .DS_Store
 store/screenshots/*/raw/
+
+# Godot Android build template (regenerated with --install-android-build-template)
+android/
