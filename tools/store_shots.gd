@@ -137,7 +137,10 @@ func _physics(n: int) -> void:
 
 
 func _grab() -> Image:
-	return game_vp.get_texture().get_image()
+	RenderingServer.force_draw(false)
+	var img := game_vp.get_texture().get_image()
+	assert(_brightness(img) > 0.05, "game frame is black")
+	return img
 
 
 func _shot_gameplay() -> Image:
@@ -255,11 +258,31 @@ func _compose(raw: Image, title: String, subtitle: String) -> Image:
 	tex.material = mat
 	root.add_child(tex)
 
-	await _frames(4)
-	var img := vp.get_texture().get_image()
+	# The SubViewport sometimes hands back an unrendered (black) frame; wait
+	# until it has really drawn, and fail loudly instead of saving black PNGs.
+	var img: Image
+	for attempt in 20:
+		await _frames(2)
+		# Godot skips drawing while the window is hidden/occluded (macOS);
+		# force a draw so SubViewports really render before we read them.
+		RenderingServer.force_draw(false)
+		img = vp.get_texture().get_image()
+		if _brightness(img) > 0.05:
+			break
 	vp.queue_free()
+	assert(_brightness(img) > 0.05, "compose produced a black frame")
 	img.convert(Image.FORMAT_RGB8)
 	return img
+
+
+static func _brightness(img: Image) -> float:
+	var s := 0.0
+	var n := 0
+	for y in range(0, img.get_height(), 64):
+		for x in range(0, img.get_width(), 64):
+			s += img.get_pixel(x, y).get_luminance()
+			n += 1
+	return s / maxf(n, 1)
 
 
 class _Gradient extends Control:
@@ -313,8 +336,15 @@ func _feature_graphic() -> void:
 		var a := PebbleArt.new().setup(sp[0], sp[2])
 		a.position = sp[1]
 		holder.add_child(a)
-	await _frames(6)
-	var img := vp.get_texture().get_image()
+	var img: Image
+	for attempt in 20:
+		await _frames(2)
+		# Godot skips drawing while the window is hidden/occluded (macOS);
+		# force a draw so SubViewports really render before we read them.
+		RenderingServer.force_draw(false)
+		img = vp.get_texture().get_image()
+		if _brightness(img) > 0.05:
+			break
 	img.convert(Image.FORMAT_RGB8)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	img.save_png(OUT + "/feature_graphic_1024x500.png")
