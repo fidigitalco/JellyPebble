@@ -1,14 +1,19 @@
 extends Node
-## Renders App Store screenshots (English) at 1179 x 2556 (iPhone 6.1"/6.3").
-##   godot --fixed-fps 60 --quit-after 20000 res://tools/store_shots.tscn
-## Output: store/screenshots/en/*.png (raw game frames: store/screenshots/en/raw/)
+## Renders store screenshots (English).
+##   App Store (iPhone 6.1"/6.3", 1179x2556, default):
+##     godot --fixed-fps 60 --quit-after 20000 res://tools/store_shots.tscn
+##   Google Play (9:16, 1080x1920; Play rejects ratios above 2:1):
+##     godot --fixed-fps 60 --quit-after 20000 res://tools/store_shots.tscn -- size=1080x1920 out=res://store/play/screenshots
+##   Google Play feature graphic (1024x500):
+##     godot --fixed-fps 60 --quit-after 2000 res://tools/store_shots.tscn -- feature out=res://store/play
+## Output: <out>/*.png (raw game frames: <out>/raw/)
 ##
 ## The game runs inside a SubViewport rendered at full store resolution with a
 ## 720-wide 2D override, i.e. exactly how it is laid out on an iPhone.
 
-const OUT := "res://store/screenshots/en"
-const SIZE := Vector2i(1179, 2556)
-const DESIGN := Vector2(720, 1561)   # 720 wide at the store aspect ratio
+var OUT := "res://store/screenshots/en"
+var SIZE := Vector2i(1179, 2556)
+var DESIGN := Vector2(720, 1561)   # 720 wide at the store aspect ratio
 
 const SHOTS := [
 	["01_gameplay", "Drop, merge & grow!", "Squishy jelly pebbles with real physics"],
@@ -40,6 +45,20 @@ var main: Main
 
 
 func _ready() -> void:
+	var feature := false
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("size="):
+			var wh := a.substr(5).split("x")
+			SIZE = Vector2i(int(wh[0]), int(wh[1]))
+			DESIGN = Vector2(720, roundf(720.0 * SIZE.y / SIZE.x))
+		elif a.begins_with("out="):
+			OUT = a.substr(4)
+		elif a == "feature":
+			feature = true
+	if feature:
+		await _feature_graphic()
+		get_tree().quit()
+		return
 	SaveManager.use_storage_prefix("store")
 	SaveManager.reset_all()
 	_seed_progress()
@@ -184,29 +203,31 @@ func _compose(raw: Image, title: String, subtitle: String) -> Image:
 	var t := Label.new()
 	t.text = title
 	t.add_theme_font_override("font", UiKit.font())
-	t.add_theme_font_size_override("font_size", 96)
+	var k := SIZE.x / 1179.0
+	t.add_theme_font_size_override("font_size", int(96 * k))
 	t.add_theme_color_override("font_color", Color.WHITE)
 	t.add_theme_color_override("font_shadow_color", Color(0.1, 0.05, 0.3, 0.35))
 	t.add_theme_constant_override("shadow_offset_y", 6)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.position = Vector2(40, 150)
-	t.size = Vector2(SIZE.x - 80, 130)
+	t.position = Vector2(40, SIZE.y * 0.059)
+	t.size = Vector2(SIZE.x - 80, 130 * k)
 	root.add_child(t)
 	var st := Label.new()
 	st.text = subtitle
 	st.add_theme_font_override("font", UiKit.font())
-	st.add_theme_font_size_override("font_size", 50)
+	st.add_theme_font_size_override("font_size", int(50 * k))
 	st.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	st.position = Vector2(60, 285)
-	st.size = Vector2(SIZE.x - 120, 140)
+	st.position = Vector2(60, SIZE.y * 0.059 + 135 * k)
+	st.size = Vector2(SIZE.x - 120, 140 * k)
 	root.add_child(st)
 
 	# phone: dark bezel + rounded screen
-	var scale := 0.80
+	var top := SIZE.y * 0.059 + 290 * k
+	var scale := minf(0.80, (SIZE.y * 0.975 - top) / SIZE.y)
 	var screen := Vector2(SIZE) * scale
-	var pos := Vector2((SIZE.x - screen.x) / 2.0, 440)
+	var pos := Vector2((SIZE.x - screen.x) / 2.0, top)
 	var bezel := Panel.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color("#1b1530")
@@ -251,3 +272,50 @@ class _Gradient extends Control:
 		draw_circle(Vector2(size.x * 0.12, size.y * 0.06), 120, Color(1, 1, 1, 0.07), true, -1.0, true)
 		draw_circle(Vector2(size.x * 0.92, size.y * 0.14), 70, Color(1, 1, 1, 0.07), true, -1.0, true)
 		draw_circle(Vector2(size.x * 0.05, size.y * 0.55), 90, Color(1, 1, 1, 0.05), true, -1.0, true)
+
+
+## Google Play feature graphic: 1024 x 500, no alpha.
+func _feature_graphic() -> void:
+	L.apply()
+	var size := Vector2i(1024, 500)
+	var vp := SubViewport.new()
+	vp.size = size
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	var root := Control.new()
+	root.size = Vector2(size)
+	vp.add_child(root)
+	var bg := _Gradient.new()
+	bg.size = Vector2(size)
+	root.add_child(bg)
+	var title := HBoxContainer.new()
+	title.position = Vector2(56, 150)
+	root.add_child(title)
+	for part in [["Jelly", Palette.GOLD], ["Pebble", Color.WHITE]]:
+		var l := Label.new()
+		l.text = part[0]
+		l.add_theme_font_override("font", UiKit.font())
+		l.add_theme_font_size_override("font_size", 100)
+		l.add_theme_color_override("font_color", part[1])
+		l.add_theme_color_override("font_shadow_color", Color(0.1, 0.05, 0.3, 0.35))
+		l.add_theme_constant_override("shadow_offset_y", 6)
+		title.add_child(l)
+	var tag := Label.new()
+	tag.text = "Drop. Merge. Grow!"
+	tag.add_theme_font_override("font", UiKit.font())
+	tag.add_theme_font_size_override("font_size", 46)
+	tag.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+	tag.position = Vector2(62, 290)
+	root.add_child(tag)
+	var holder := Node2D.new()
+	root.add_child(holder)
+	for sp in [[1, Vector2(760, 300), 135.0], [5, Vector2(900, 355), 90.0], [3, Vector2(850, 160), 70.0]]:
+		var a := PebbleArt.new().setup(sp[0], sp[2])
+		a.position = sp[1]
+		holder.add_child(a)
+	await _frames(6)
+	var img := vp.get_texture().get_image()
+	img.convert(Image.FORMAT_RGB8)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
+	img.save_png(OUT + "/feature_graphic_1024x500.png")
+	print("saved feature graphic")
