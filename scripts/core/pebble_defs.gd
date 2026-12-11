@@ -53,8 +53,18 @@ static func color(level: int) -> Color:
 	return COLORS[i]
 
 
-## Translated name for display.
+## Number printed on the pebble: 2, 4, 8 ... 1024. Two equal numbers merge into their sum.
+static func value(level: int) -> int:
+	return 1 << clampi(level, 1, MAX_LEVEL)
+
+
+## Name shown in goals and toasts: the pebble's number.
 static func display_name(level: int) -> String:
+	return str(value(level))
+
+
+## The old flavour name ("Moonpebble"), translated. Kept for achievements text.
+static func flavour_name(level: int) -> String:
 	return L.t(NAMES[clampi(level, 1, MAX_LEVEL) - 1])
 
 

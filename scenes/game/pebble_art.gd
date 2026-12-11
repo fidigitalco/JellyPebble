@@ -3,7 +3,8 @@ extends Node2D
 ## Glossy jelly pebble drawing. Three layers, each drawn once and cached by the
 ## renderer; per-frame work is only transform updates:
 ##  - base:  shadow, rim shading, body, inner glow (rotation-invariant)
-##  - motif: level emblem that spins with the physics body
+##  - motif: rim dots that spin with the physics body, so rolling reads
+##  - number: the pebble's value (2 ... 1024), always upright
 ##  - gloss: specular highlights, always lit from the top-left
 
 var level := 1:
@@ -23,6 +24,7 @@ var palette: Array[Color] = []:
 
 var _base: _Layer
 var _motif: _Layer
+var _number: _Layer
 var _gloss: _Layer
 
 
@@ -37,6 +39,7 @@ class _Layer extends Node2D:
 func _init() -> void:
 	_base = _make_layer(0)
 	_motif = _make_layer(1)
+	_number = _make_layer(3)
 	_gloss = _make_layer(2)
 
 
@@ -63,6 +66,7 @@ func _refresh() -> void:
 	if _base:
 		_base.queue_redraw()
 		_motif.queue_redraw()
+		_number.queue_redraw()
 		_gloss.queue_redraw()
 
 
@@ -71,6 +75,7 @@ func _draw_layer(c: CanvasItem, kind: int) -> void:
 		0: _draw_base(c)
 		1: _draw_motif(c)
 		2: _draw_gloss(c)
+		3: _draw_number(c)
 
 
 func _color() -> Color:
@@ -97,39 +102,36 @@ func _draw_base(c: CanvasItem) -> void:
 
 func _draw_motif(c: CanvasItem) -> void:
 	var r := radius
-	var ink := Color(1, 1, 1, 0.30)
+	var ink := Color(1, 1, 1, 0.38)
 	if level == PebbleDefs.MAX_LEVEL:
 		ink = Color(1.0, 0.83, 0.43, 0.95)
-	var dot := r * 0.11
-	match level:
-		1:
-			c.draw_circle(Vector2(0, r * 0.18), dot * 1.3, ink, true, -1.0, true)
-		2:
-			for i in 2:
-				c.draw_circle(Vector2((i * 2 - 1) * r * 0.22, r * 0.18), dot, ink, true, -1.0, true)
-		3:
-			for i in 3:
-				c.draw_circle(Vector2.from_angle(TAU * i / 3.0 + PI / 2) * r * 0.3, dot, ink, true, -1.0, true)
-		4:
-			c.draw_arc(Vector2.ZERO, r * 0.42, 0, TAU, 40, ink, r * 0.09, true)
-		5:
-			c.draw_arc(Vector2.ZERO, r * 0.46, 0, TAU, 40, ink, r * 0.08, true)
-			c.draw_circle(Vector2.ZERO, dot * 1.2, ink, true, -1.0, true)
-		6:
-			for i in 5:
-				c.draw_circle(Vector2.from_angle(TAU * i / 5.0) * r * 0.42, dot, ink, true, -1.0, true)
-		7:
-			_draw_star(c, r * 0.44, r * 0.2, 5, ink)
-		8:
-			c.draw_arc(Vector2.ZERO, r * 0.50, 0, TAU, 48, ink, r * 0.06, true)
-			c.draw_arc(Vector2.ZERO, r * 0.30, 0, TAU, 40, ink, r * 0.06, true)
-		9:
-			for i in 6:
-				c.draw_circle(Vector2.from_angle(TAU * i / 6.0) * r * 0.36, r * 0.12, ink, true, -1.0, true)
-			c.draw_circle(Vector2.ZERO, r * 0.13, ink, true, -1.0, true)
-		10:
-			c.draw_arc(Vector2.ZERO, r * 0.58, 0, TAU, 56, Color(ink, 0.55), r * 0.035, true)
-			_draw_star(c, r * 0.42, r * 0.19, 5, ink)
+	# Two small dots near the rim: they turn with the body, so a rolling pebble looks like it rolls.
+	var dot := maxf(r * 0.07, 1.6)
+	for i in 2:
+		c.draw_circle(Vector2.from_angle(PI * i + PI / 4) * r * 0.74, dot, ink, true, -1.0, true)
+	if level == PebbleDefs.MAX_LEVEL:
+		c.draw_arc(Vector2.ZERO, r * 0.86, 0, TAU, 64, Color(ink, 0.5), r * 0.03, true)
+
+
+## The value, sized to fit inside the body, with a soft outline in the pebble's own dark tone.
+func _draw_number(c: CanvasItem) -> void:
+	var r := radius
+	var text := str(PebbleDefs.value(level))
+	var font := UiKit.font()
+	var digits := text.length()
+	var size := int(minf(r * 0.95, r * 1.5 / (0.62 * float(digits))))
+	size = maxi(size, 10)
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var pos := Vector2(-w / 2.0, (font.get_ascent(size) - font.get_descent(size)) / 2.0 - r * 0.02)
+	var col := _color()
+	var fill := Color(1, 1, 1, 0.97)
+	if level == PebbleDefs.MAX_LEVEL:
+		fill = Color(1.0, 0.86, 0.48)
+	var outline := maxi(int(size * 0.16), 2)
+	c.draw_string_outline(font, pos + Vector2(0, size * 0.05), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline,
+		Color(col.darkened(0.55), 0.35))
+	c.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, col.darkened(0.38))
+	c.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, fill)
 
 
 func _draw_star(c: CanvasItem, outer: float, inner: float, points: int, col: Color) -> void:

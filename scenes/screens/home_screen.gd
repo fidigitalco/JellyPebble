@@ -159,7 +159,7 @@ func _build_logo() -> Control:
 	art_holder.custom_minimum_size = Vector2(0, 190)
 	art_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(art_holder)
-	var specs := [[6, Vector2(-120, 110), 56.0], [1, Vector2(10, 92), 78.0], [5, Vector2(122, 118), 48.0]]
+	var specs := [[1, Vector2(-122, 118), 46.0], [10, Vector2(10, 92), 80.0], [4, Vector2(124, 112), 54.0]]
 	for sp in specs:
 		var a := PebbleArt.new().setup(sp[0], sp[2])
 		a.set_meta("base", sp[1])
