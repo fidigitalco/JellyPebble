@@ -62,4 +62,4 @@ environment/defaults/default_clear_color=Color(1, 0.965, 0.918, 1)
 
 [support]
 
-telegram/bot_username=""
+telegram/bot_username="FiDigitalCoSupportBot"

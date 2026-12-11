@@ -80,7 +80,7 @@ Add a row to `LEVELS` in `tools/gen_levels.py` and run `python3 tools/gen_levels
 
 ## Telegram support
 
-Settings shows a "Telegram support" button that opens `https://t.me/<bot>?start=jellypebble` (Telegram on phones, a new tab on web). Put the bot username (without `@`) in Project Settings → `support/telegram/bot_username`. It is empty in the repo, and the button is hidden while it is empty or not a valid Telegram username.
+Settings shows a "Telegram support" button that opens `https://t.me/<bot>?start=jellypebble` (Telegram on phones, a new tab on web). Put the bot username (without `@`) in Project Settings → `support/telegram/bot_username`. It is set to the support bot (`FiDigitalCoSupportBot`); the button is hidden while it is empty or not a valid Telegram username.
 
 ## Save data
 

@@ -1033,7 +1033,7 @@ func test_telegram_support() -> void:
 		check(Support.telegram_url(bad) == "", "invalid username rejected: %s" % bad)
 	check(Support.telegram_url("a".repeat(32)) != "", "32 chars allowed")
 	var saved: Variant = ProjectSettings.get_setting(Support.SETTING, "")
-	check(str(saved) == "", "no bot username committed in project.godot")
+	check(Support.telegram_url(str(saved)) != "", "committed bot username is valid")
 	ProjectSettings.set_setting(Support.SETTING, "")
 	check(Support.telegram_url() == "", "empty setting = no url")
 	check(not await _settings_has_support_button(), "button hidden when username empty")
