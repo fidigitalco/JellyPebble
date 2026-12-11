@@ -39,6 +39,7 @@ T = {
     "ON": ("AÇIQ", "ВКЛ", "AÇIK"),
     "OFF": ("BAĞLI", "ВЫКЛ", "KAPALI"),
     "Privacy & ad choices": ("Gizlilik və reklam seçimləri", "Конфиденциальность и реклама", "Gizlilik ve reklam seçenekleri"),
+    "Telegram support": ("Telegram dəstək", "Поддержка в Telegram", "Telegram destek"),
 
     # ---- HUD
     "NEXT": ("NÖVBƏTİ", "ДАЛЕЕ", "SIRADAKİ"),

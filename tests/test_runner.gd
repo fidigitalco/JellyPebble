@@ -84,6 +84,7 @@ func _run_all() -> void:
 		"test_ads_disabled_hides_buttons",
 		"test_i18n_basics",
 		"test_i18n_coverage",
+		"test_telegram_support",
 	]:
 		_current = t
 		print("- ", t)
@@ -979,6 +980,7 @@ func _all_ui_keys() -> Array:
 		keys.append(k)
 	for k in BoosterOfferPanel.DESCRIPTIONS.values():
 		keys.append(k)
+	keys.append(Support.LABEL)
 	return keys
 
 
@@ -1008,3 +1010,40 @@ func test_ads_disabled_hides_buttons() -> void:
 	check(g.game_over_panel.restart_button.visible, "restart still there")
 	await _free_game(g)
 	Ads.provider = "dev"
+
+
+# ------------------------------------------------------------- telegram support
+
+func _settings_has_support_button() -> bool:
+	var panel := SettingsPanel.new()
+	add_child(panel)
+	await frames(2)
+	var found := false
+	for c in panel.content.get_children():
+		if c is Button and (c as Button).text == Support.LABEL:
+			found = true
+	panel.queue_free()
+	await frames(2)
+	return found
+
+
+func test_telegram_support() -> void:
+	check(Support.telegram_url("example_support_bot") == "https://t.me/example_support_bot?start=jellypebble", "url with start param")
+	check(Support.telegram_url(" @example_support_bot ") == "https://t.me/example_support_bot?start=jellypebble", "leading @ and spaces stripped")
+	for bad in ["", "   ", "@", "abc", "1abcdef", "bad name", "bad-name", "a".repeat(33), "bot/../x"]:
+		check(Support.telegram_url(bad) == "", "invalid username rejected: %s" % bad)
+	check(Support.telegram_url("a".repeat(32)) != "", "32 chars allowed")
+	var saved: Variant = ProjectSettings.get_setting(Support.SETTING, "")
+	check(Support.telegram_url(str(saved)) != "", "committed bot username is valid")
+	ProjectSettings.set_setting(Support.SETTING, "")
+	check(Support.telegram_url() == "", "empty setting = no url")
+	check(not await _settings_has_support_button(), "button hidden when username empty")
+	ProjectSettings.set_setting(Support.SETTING, "not valid!")
+	check(not await _settings_has_support_button(), "button hidden when username invalid")
+	ProjectSettings.set_setting(Support.SETTING, "@example_support_bot")
+	check(Support.telegram_url() == "https://t.me/example_support_bot?start=jellypebble", "url from project setting")
+	check(await _settings_has_support_button(), "button shown when username set")
+	ProjectSettings.set_setting(Support.SETTING, saved)
+	L.set_language("az")
+	check(L.t(Support.LABEL) == "Telegram dəstək", "az label")
+	L.set_language("en")
