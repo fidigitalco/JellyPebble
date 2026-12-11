@@ -2,7 +2,8 @@ class_name SettingsPanel
 extends OverlayPanel
 ## Settings: music, sound effects, vibration, progress reset.
 ## "Privacy & ad choices" appears when Google's UMP says the user must be able
-## to change consent (e.g. EEA/UK).
+## to change consent (e.g. EEA/UK). "Telegram support" appears only when a bot
+## username is set (see Support).
 
 
 func _ready() -> void:
@@ -16,6 +17,11 @@ func _ready() -> void:
 		var privacy := UiKit.button("Privacy & ad choices", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
 		privacy.pressed.connect(func() -> void: Ads.show_privacy_options())
 		content.add_child(privacy)
+	var support_url := Support.telegram_url()
+	if support_url != "":
+		var support := UiKit.button(Support.LABEL, Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
+		support.pressed.connect(func() -> void: Support.open_telegram(support_url))
+		content.add_child(support)
 	spacer(6)
 	var reset := UiKit.button("Reset progress", Palette.CARD, Color("#ead9d6"), 26, Vector2(0, 76), 26)
 	reset.add_theme_color_override("font_color", Palette.DANGER)
